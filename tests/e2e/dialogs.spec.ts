@@ -105,7 +105,14 @@ for (const { path, locale, t } of pages) {
 }
 
 // Diagramas: o YAML diz em qual seção cada um entra; o dicionário dá os passos de cada idioma
-const diagramKey = { 'atlas-flow': 'atlas', 'manhattan-pipeline': 'manhattan', 'modeling-method': 'modeling' } as const;
+const diagramKey = {
+	'atlas-flow': 'atlas',
+	'manhattan-pipeline': 'manhattan',
+	'modeling-method': 'modeling',
+	'saude-pipeline': 'saude',
+	'vault-flow': 'vault',
+	'ecosystem-board': 'ecosystem',
+} as const;
 const withDiagram = projects.flatMap((p) =>
 	(p.details?.sections ?? []).flatMap((s) => (s.diagram ? [{ slug: p.slug, name: s.diagram as keyof typeof diagramKey }] : [])),
 );

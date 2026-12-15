@@ -17,7 +17,7 @@ stage:
   pt: "Vault em uso · esquema e CI em construção · dados privados, sem repositório público ainda"
   en: "Vault in use · schema and CI in progress · private data, no public repository yet"
   es: "Vault en uso · esquema y CI en construcción · datos privados, aún sin repositorio público"
-art: assistant
+art: vault
 order: 8
 stack:
   - TypeScript
@@ -31,6 +31,12 @@ details:
     en: "A personal context hub: a vault of Markdown notes, with YAML metadata, versioned in Git, serving as the single source for ChatGPT, Claude and my other projects. The vault holds stable facts (courses, subjects, projects, plans), not opinions or a diary. It is also a learning project: embeddings, MCP, serverless, concurrent writes and least-privilege agents."
     es: "Un hub de contexto personal: un vault de notas en Markdown, con metadatos en YAML, versionado en Git, que sirve de fuente única para ChatGPT, Claude y otros proyectos míos. El vault guarda hechos estables (cursos, materias, proyectos, planes), no opiniones ni diario. También es un proyecto de aprendizaje: embeddings, MCP, serverless, escritura concurrente y agentes con privilegio mínimo."
   sections:
+    - heading: { pt: "Arquitetura", en: "Architecture", es: "Arquitectura" }
+      diagram: vault-flow
+      text:
+        pt: "O vault e o código são privados; este desenho mostra como uma nota chega ao cofre e de lá aos assistentes."
+        en: "The vault and the code are private; this drawing shows how a note reaches the vault and, from there, the assistants."
+        es: "La bóveda y el código son privados; este dibujo muestra cómo una nota llega a la bóveda y, desde allí, a los asistentes."
     - heading: { pt: "Decisões que defendo", en: "Decisions I stand behind", es: "Decisiones que defiendo" }
       items:
         pt:

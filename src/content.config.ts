@@ -43,7 +43,7 @@ const detailSections = z.object({
 				text: localized(z.string()).optional(),
 				items: localized(z.array(z.string()).min(1)).optional(),
 				/** Diagrama ilustrativo da seção (Diagram.astro), antes do texto. Nome errado quebra o build. */
-				diagram: z.enum(['atlas-flow', 'manhattan-pipeline', 'modeling-method']).optional(),
+				diagram: z.enum(['atlas-flow', 'manhattan-pipeline', 'modeling-method', 'saude-pipeline', 'vault-flow', 'ecosystem-board']).optional(),
 			}),
 		)
 		.min(1),
@@ -144,7 +144,7 @@ const projects = defineCollection({
 		 */
 		stage: localized(z.string()).optional(),
 		/** Ilustração própria do projeto; sem ela, usa a ilustração genérica da área. */
-		art: z.enum(['assistant', 'map', 'model', 'ledger', 'league', 'voice', 'site']).optional(),
+		art: z.enum(['assistant', 'map', 'model', 'ledger', 'league', 'voice', 'site', 'graph', 'vault', 'hub', 'pulse']).optional(),
 		/**
 		 * Etiquetas do cartão: as 5 principais, sem par redundante (ex.: NestJS já diz Node.js). Muita
 		 * gente lê só o cartão, então os cartões se complementam; a lista completa fica em techDetails.
