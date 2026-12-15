@@ -1,0 +1,105 @@
+# Saúde: pipeline de dados de saúde de uso pessoal. Código em repositório Git local, sem URL pública.
+# Status honesto (arquivo do ecossistema, 15/12/2026): só o MVP de passos está implantado (D1);
+# Medallion completa, dashboard, API de consulta e novas métricas são PLANEJADOS, não entregues.
+# Privacidade: nenhum dado de saúde real, nenhum endpoint, token ou log; só descrição de desenho.
+title:
+  pt: "Saúde"
+  en: "Health"
+  es: "Salud"
+description:
+  pt: "Pipeline serverless de dados de saúde: o Apple Health envia, por webhook, métricas autorizadas para uma infraestrutura privada e de baixo custo, onde a ingestão é idempotente e verificável."
+  en: "A serverless health-data pipeline: Apple Health sends authorized metrics by webhook to private, low-cost infrastructure, where ingestion is idempotent and verifiable."
+  es: "Pipeline serverless de datos de salud: Apple Health envía, por webhook, métricas autorizadas a una infraestructura privada y de bajo costo, donde la ingesta es idempotente y verificable."
+category: data
+alsoIn: [backend]
+kind: personal
+status: progress
+stage:
+  pt: "MVP de passos em uso pessoal · demais métricas, API e dashboard planejados · repositório privado"
+  en: "Steps MVP in personal use · other metrics, API and dashboard planned · private repository"
+  es: "MVP de pasos en uso personal · demás métricas, API y dashboard planificados · repositorio privado"
+art: ledger
+order: 10
+featured: true
+stack:
+  - JavaScript
+  - Cloudflare Workers
+  - Cloudflare D1
+  - SQL
+  - Webhooks
+details:
+  intro:
+    pt: "Um projeto de uso real de engenharia de dados e backend: consolidar métricas autorizadas do Apple Health numa infraestrutura privada, simples e gratuita, para consultas autenticadas e análises descritivas. Não é um serviço de aconselhamento médico. Os dados são meus e o repositório é privado, por isso este card descreve o desenho e o estágio, sem nenhum dado de saúde."
+    en: "A real-use data engineering and backend project: consolidate authorized Apple Health metrics on private, simple, free infrastructure, for authenticated queries and descriptive analysis. It is not a medical advice service. The data is mine and the repository is private, so this card describes the design and the stage, with no health data at all."
+    es: "Un proyecto de uso real de ingeniería de datos y backend: consolidar métricas autorizadas de Apple Health en una infraestructura privada, simple y gratuita, para consultas autenticadas y análisis descriptivos. No es un servicio de asesoría médica. Los datos son míos y el repositorio es privado, por eso este card describe el diseño y la etapa, sin ningún dato de salud."
+  sections:
+    - heading: { pt: "O que já funciona", en: "What already works", es: "Lo que ya funciona" }
+      items:
+        pt:
+          - "Ingestão de passos: Apple Health, Pulse Commit, webhook HTTPS autenticado por token, Worker na Cloudflare e gravação no D1."
+          - "Reenvio idempotente: o total consolidado do dia é substituído (upsert), nunca somado, com chave determinística por dia."
+          - "Validação de datas, unidades e fuso (America/Sao_Paulo); dado ausente é \"desconhecido\", nunca zero."
+          - "Reconciliação manual com datas dinâmicas, validada no celular e no banco, sem duplicações."
+          - "Migração do KV do piloto para o D1 relacional."
+        en:
+          - "Steps ingestion: Apple Health, Pulse Commit, a token-authenticated HTTPS webhook, a Cloudflare Worker and storage in D1."
+          - "Idempotent resends: the day's consolidated total is replaced (upsert), never summed, with a deterministic key per day."
+          - "Validation of dates, units and time zone (America/Sao_Paulo); a missing value is \"unknown\", never zero."
+          - "Manual reconciliation with dynamic dates, validated on the phone and in the database, with no duplicates."
+          - "Migration from the pilot's KV store to relational D1."
+        es:
+          - "Ingesta de pasos: Apple Health, Pulse Commit, un webhook HTTPS autenticado por token, un Worker de Cloudflare y almacenamiento en D1."
+          - "Reenvío idempotente: el total consolidado del día se reemplaza (upsert), nunca se suma, con clave determinista por día."
+          - "Validación de fechas, unidades y zona horaria (America/Sao_Paulo); un dato ausente es \"desconocido\", nunca cero."
+          - "Conciliación manual con fechas dinámicas, validada en el celular y en la base de datos, sin duplicados."
+          - "Migración del KV del piloto al D1 relacional."
+    - heading: { pt: "Decisões que defendo", en: "Decisions I stand behind", es: "Decisiones que defiendo" }
+      items:
+        pt:
+          - "Idempotência do receptor e deduplicação de fontes sobrepostas do HealthKit são problemas diferentes e tratados separadamente."
+          - "Um HTTP 200 não comprova ingestão: confirmo também o que foi gravado."
+          - "Minimização: só as categorias necessárias, sem rotas nem GPS, sem leitura pública e com segredos fora do código."
+          - "As limitações do iOS para exportar com o aparelho bloqueado estão documentadas, e a execução automática em segundo plano não é tratada como resolvida."
+          - "Desenvolvimento coordenando assistentes de IA, com um que especifica e revisa e outro que implementa, e com testes unitários, de integração e diferenciais. Eu dirijo o desenho, aprovo as decisões e acompanho o aprendizado."
+        en:
+          - "Receiver idempotency and deduplication of overlapping HealthKit sources are different problems, handled separately."
+          - "An HTTP 200 does not prove ingestion: I also confirm what was actually stored."
+          - "Minimization: only the necessary categories, no routes or GPS, no public reads and secrets kept out of the code."
+          - "iOS limitations on exporting with the device locked are documented, and background automatic execution is not treated as solved."
+          - "Development coordinates AI assistants, one that specifies and reviews and another that implements, with unit, integration and differential tests. I direct the design, approve the decisions and follow the learning."
+        es:
+          - "La idempotencia del receptor y la deduplicación de fuentes superpuestas de HealthKit son problemas distintos y se tratan por separado."
+          - "Un HTTP 200 no prueba la ingesta: también confirmo lo que se guardó."
+          - "Minimización: solo las categorías necesarias, sin rutas ni GPS, sin lectura pública y con los secretos fuera del código."
+          - "Las limitaciones de iOS para exportar con el dispositivo bloqueado están documentadas, y la ejecución automática en segundo plano no se trata como resuelta."
+          - "El desarrollo coordina asistentes de IA, uno que especifica y revisa y otro que implementa, con pruebas unitarias, de integración y diferenciales. Yo dirijo el diseño, apruebo las decisiones y sigo el aprendizaje."
+    - heading: { pt: "Planejado (ainda não entregue)", en: "Planned (not delivered yet)", es: "Planificado (aún no entregado)" }
+      items:
+        pt:
+          - "Reconciliação e backfill automáticos, com detecção de lacunas, sincronização tardia e retentativas."
+          - "Arquitetura medalhão lógica (bronze, prata e ouro) sobre um modelo canônico versionado, com proveniência e migração gradual com rollback."
+          - "API de leitura autenticada, com credencial separada da ingestão e menor privilégio."
+          - "Novas métricas, uma por vez, e um dashboard descritivo com resumo semanal."
+        en:
+          - "Automatic reconciliation and backfill, with gap detection, late sync and retries."
+          - "A logical medallion architecture (bronze, silver and gold) over a versioned canonical model, with provenance and gradual migration with rollback."
+          - "An authenticated read API, with a credential separate from ingestion and least privilege."
+          - "New metrics, one at a time, and a descriptive dashboard with a weekly summary."
+        es:
+          - "Conciliación y backfill automáticos, con detección de huecos, sincronización tardía y reintentos."
+          - "Arquitectura medallón lógica (bronce, plata y oro) sobre un modelo canónico versionado, con procedencia y migración gradual con rollback."
+          - "API de lectura autenticada, con credencial separada de la ingesta y mínimo privilegio."
+          - "Nuevas métricas, una por vez, y un dashboard descriptivo con resumen semanal."
+techDetails:
+  - label: { pt: "Ingestão", en: "Ingestion", es: "Ingesta" }
+    items: ["Apple Health", "Pulse Commit", "Webhooks"]
+  - label: { pt: "Backend", en: "Backend", es: "Backend" }
+    items: ["JavaScript", "Cloudflare Workers"]
+  - label: { pt: "Dados", en: "Data", es: "Datos" }
+    items: ["Cloudflare D1", "SQL", "SQLite"]
+  - label: { pt: "Qualidade", en: "Quality", es: "Calidad" }
+    items: ["Node.js test runner"]
+  - label: { pt: "Planejado", en: "Planned", es: "Planificado" }
+    items:
+      - { pt: "Arquitetura medalhão", en: "Medallion architecture", es: "Arquitectura medallón" }
+      - { pt: "API de leitura", en: "Read API", es: "API de lectura" }

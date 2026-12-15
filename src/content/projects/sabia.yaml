@@ -20,6 +20,7 @@ stage:
   es: "En uso personal · fase de revisión cerrándose · repositorio privado, por abrir"
 art: model
 order: 7
+featured: true
 stack:
   - Python
   - FastAPI

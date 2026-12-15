@@ -17,6 +17,7 @@ stage:
   es: "En uso personal, versión 0.2 · repositorio privado, porque contiene datos personales míos"
 art: assistant
 order: 9
+featured: true
 stack:
   - GitHub
   - Markdown
