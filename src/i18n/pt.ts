@@ -169,7 +169,7 @@ export const pt = {
 		nowTag: 'Em evolução',
 		now: [
 			{ title: 'Backend com Java', text: 'Java, orientação a objetos e Spring Boot no bootcamp DIO · Itaú.' },
-			{ title: 'Engenharia de IA', text: 'Carreira de Especialista em IA na Alura, começando pela base de Python aplicado à IA, rumo a agentes, RAG e operação de LLMs.' },
+			{ title: 'Engenharia de IA', text: 'Carreira de Especialista em IA na Alura, rumo a agentes, RAG e operação de LLMs.' },
 			{ title: 'Inglês', text: 'Estudo contínuo no Kumon, com foco em leitura, gramática e ampliação de vocabulário.' },
 		],
 		listTitle: 'Formação e cursos',
