@@ -18,7 +18,7 @@ stage:
   pt: "MVP de passos em uso pessoal · demais métricas, API e dashboard planejados · repositório privado"
   en: "Steps MVP in personal use · other metrics, API and dashboard planned · private repository"
   es: "MVP de pasos en uso personal · demás métricas, API y dashboard planificados · repositorio privado"
-art: ledger
+art: pulse
 order: 10
 featured: true
 stack:
@@ -33,6 +33,12 @@ details:
     en: "A real-use data engineering and backend project: consolidate authorized Apple Health metrics on private, simple, free infrastructure, for authenticated queries and descriptive analysis. It is not a medical advice service. The data is mine and the repository is private, so this card describes the design and the stage, with no health data at all."
     es: "Un proyecto de uso real de ingeniería de datos y backend: consolidar métricas autorizadas de Apple Health en una infraestructura privada, simple y gratuita, para consultas autenticadas y análisis descriptivos. No es un servicio de asesoría médica. Los datos son míos y el repositorio es privado, por eso este card describe el diseño y la etapa, sin ningún dato de salud."
   sections:
+    - heading: { pt: "Arquitetura", en: "Architecture", es: "Arquitectura" }
+      diagram: saude-pipeline
+      text:
+        pt: "O repositório é privado; este desenho mostra o caminho de um dado de passos, do celular ao banco."
+        en: "The repository is private; this drawing shows the path of a steps data point, from the phone to the database."
+        es: "El repositorio es privado; este dibujo muestra el camino de un dato de pasos, del celular a la base de datos."
     - heading: { pt: "O que já funciona", en: "What already works", es: "Lo que ya funciona" }
       items:
         pt:

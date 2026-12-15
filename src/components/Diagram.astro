@@ -1,6 +1,6 @@
 ---
 /**
- * Diagrama ilustrativo dentro de uma seção do modal (Atlas, Manhattan, Modelagem).
+ * Diagrama ilustrativo dentro de uma seção do modal (Atlas, Manhattan, Modelagem e os projetos de repositório privado: Saúde, Segundo Cérebro e Ecossistema).
  *
  * Feito em HTML e CSS, não como imagem:
  * - o texto é texto de verdade: o leitor de tela lê os passos como uma lista numerada e cada idioma
@@ -13,7 +13,13 @@
  */
 import { useTranslations, type Locale } from '../i18n/utils';
 
-export type DiagramName = 'atlas-flow' | 'manhattan-pipeline' | 'modeling-method';
+export type DiagramName =
+	| 'atlas-flow'
+	| 'manhattan-pipeline'
+	| 'modeling-method'
+	| 'saude-pipeline'
+	| 'vault-flow'
+	| 'ecosystem-board';
 
 interface Props {
 	name: DiagramName;
@@ -22,7 +28,14 @@ interface Props {
 
 const { name, locale } = Astro.props;
 const t = useTranslations(locale).diagrams;
-const diagram = { 'atlas-flow': t.atlas, 'manhattan-pipeline': t.manhattan, 'modeling-method': t.modeling }[name];
+const diagram = {
+	'atlas-flow': t.atlas,
+	'manhattan-pipeline': t.manhattan,
+	'modeling-method': t.modeling,
+	'saude-pipeline': t.saude,
+	'vault-flow': t.vault,
+	'ecosystem-board': t.ecosystem,
+}[name];
 ---
 
 <figure class="diagram">

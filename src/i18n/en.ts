@@ -59,6 +59,40 @@ export const en: Dictionary = {
 			areasTitle: 'Areas covered',
 			areas: ['Inventory', 'Production', 'Sales', 'Billing', 'People', 'Finance'],
 		},
+		saude: {
+			caption: 'from the phone to the database, in steps ingestion',
+			steps: [
+				{ title: 'Apple Health', text: 'authorized metrics, steps for now' },
+				{ title: 'Pulse Commit', text: 'a phone automation sends the day\'s total' },
+				{ title: 'Webhook', text: 'token-authenticated HTTPS, on a Cloudflare Worker' },
+				{ title: 'Validation', text: 'dates, units and time zone; a missing value is unknown, never zero' },
+				{ title: 'D1', text: 'idempotent write: the day\'s total is replaced, not summed' },
+				{ title: 'Reading and dashboard', text: 'authenticated API and a weekly panel', tag: 'planned' },
+			],
+			note: 'Automatic reconciliation, a logical medallion architecture and new metrics are also planned. Anything in the diagram without the tag already runs.',
+		},
+		vault: {
+			caption: 'from notes to a versioned vault',
+			steps: [
+				{ title: 'Notes', text: 'Markdown with YAML metadata' },
+				{ title: 'Filter', text: 'CPF and card numbers blocked by code (check digit and Luhn), in CI and pre-commit' },
+				{ title: 'Git', text: 'single source of truth, versioned, with the vault pinned to a schema tag' },
+				{ title: 'Index and vectors', text: 'derived and disposable, rebuilt on every push', tag: 'in progress' },
+				{ title: 'MCP', text: 'ChatGPT, Claude and other projects read from the same vault', tag: 'in progress' },
+			],
+			note: 'The vault is private. Schema and CI validation come first; search, a read-only MCP and automatic triage come later.',
+		},
+		ecosystem: {
+			caption: 'the repository as a coordination board',
+			steps: [
+				{ title: 'Repository', text: 'source of truth, with a versioned constitution (AGENTS.md)' },
+				{ title: 'Routines', text: 'daily and weekly; scripts for the predictable, AI only for judgment' },
+				{ title: 'Claiming', text: 'exclusive file creation stops two routines from taking the same task' },
+				{ title: 'Assistants', text: 'ChatGPT, Claude and others read and write the same way' },
+				{ title: 'Projects', text: 'Sabiá, Second Brain and others, only through authorized summaries' },
+			],
+			note: 'What is merely configured is not treated as validated. The repository is private because it holds personal data.',
+		},
 	},
 	dialog: {
 		summary: 'Summary',
@@ -93,7 +127,7 @@ export const en: Dictionary = {
 		contact: 'Contact',
 	},
 	hero: {
-		status: 'Open to opportunities',
+		status: 'Intern at BTG Pactual · from Jan 2027',
 		headline: 'Software Engineering · Generative AI · Backend',
 		intro:
 			'Software Engineering student. I build backend systems and generative AI applications, from requirements gathering to production.',
@@ -271,6 +305,10 @@ export const en: Dictionary = {
 			ledger: 'Statements → household view',
 			league: 'Chores → points → ranking',
 			voice: 'Voice → AI → answer',
+			graph: 'Review → concept graph',
+			vault: 'Notes → filter → Git vault',
+			hub: 'Repository → agents → projects',
+			pulse: 'Phone → webhook → database',
 			site: 'Content → 3 languages → 2 themes',
 		},
 		readMore: 'See details',

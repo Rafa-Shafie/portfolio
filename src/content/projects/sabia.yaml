@@ -18,7 +18,7 @@ stage:
   pt: "Em uso pessoal · fase de revisão fechando"
   en: "In personal use · review phase wrapping up"
   es: "En uso personal · fase de revisión cerrándose"
-art: model
+art: graph
 order: 7
 repo: https://github.com/Rafa-Shafie/plataforma-estudos
 featured: true

@@ -51,12 +51,15 @@ export const skillGroups: SkillGroup[] = [
 				],
 			},
 			{ id: 'persistence', items: s('SQLAlchemy', 'Alembic', 'Prisma') },
-			{ id: 'integration', items: [{ name: { pt: 'APIs REST', en: 'REST APIs', es: 'APIs REST' } }, ...s('RabbitMQ')] },
+			{ id: 'integration', items: [{ name: { pt: 'APIs REST', en: 'REST APIs', es: 'APIs REST' } }, ...s('RabbitMQ', 'Webhooks')] },
 			{
 				id: 'design',
 				items: [
 					{ name: { pt: 'Engenharia de requisitos', en: 'Requirements engineering', es: 'Ingeniería de requisitos' } },
 					{ name: { pt: 'Modelagem de dados', en: 'Data modeling', es: 'Modelado de datos' } },
+					// Sabiá (em uso) e Placar Eventos (pausado, onde o event sourcing é o assunto de estudo)
+					{ name: { pt: 'Arquitetura hexagonal', en: 'Hexagonal architecture', es: 'Arquitectura hexagonal' } },
+					{ name: 'Event sourcing', learning: true },
 				],
 			},
 			// Em formação no bootcamp DIO · Itaú
@@ -80,6 +83,11 @@ export const skillGroups: SkillGroup[] = [
 					// Em formação: cursos de IA do bootcamp DIO · Itaú
 					{ name: { pt: 'Engenharia de prompts', en: 'Prompt engineering', es: 'Ingeniería de prompts' }, learning: true },
 					{ name: { pt: 'Agentes de IA', en: 'AI agents', es: 'Agentes de IA' }, learning: true },
+					// MCP: o Sabiá expõe um servidor MCP para ChatGPT e Claude
+					{ name: 'MCP' },
+					// Carreira Especialista em IA da Alura, nos planos de estudo
+					{ name: 'LangChain', learning: true },
+					{ name: 'LangGraph', learning: true },
 				],
 			},
 			{ id: 'ml', items: s('scikit-learn', 'LightGBM') },
@@ -89,7 +97,7 @@ export const skillGroups: SkillGroup[] = [
 	{
 		id: 'data',
 		sets: [
-			{ id: 'databases', items: s('PostgreSQL', 'MySQL', 'Amazon DynamoDB') },
+			{ id: 'databases', items: s('PostgreSQL', 'MySQL', 'Amazon DynamoDB', 'Neo4j', 'Cloudflare D1') },
 			{ id: 'processing', items: s('Pandas', 'NumPy', 'Apache Spark', 'Databricks') },
 			{ id: 'analysis', items: s('Power BI', 'Excel') },
 		],
@@ -105,7 +113,7 @@ export const skillGroups: SkillGroup[] = [
 		id: 'infra',
 		sets: [
 			{ id: 'containers', items: s('Docker', 'Kubernetes') },
-			{ id: 'cloud', items: s('AWS (S3, EC2, RDS, IAM, Secrets Manager, ECR)') },
+			{ id: 'cloud', items: s('AWS (S3, EC2, RDS, IAM, Secrets Manager, ECR)', 'Cloudflare Workers') },
 			{ id: 'delivery', items: s('Azure DevOps', 'Git/GitHub', 'GitHub Actions', 'Vercel', 'Datadog') },
 		],
 	},

@@ -65,6 +65,40 @@ export const pt = {
 			areasTitle: 'Áreas cobertas',
 			areas: ['Estoque', 'Produção', 'Vendas', 'Faturamento', 'Pessoas', 'Finanças'],
 		},
+		saude: {
+			caption: 'do celular ao banco, na ingestão de passos',
+			steps: [
+				{ title: 'Apple Health', text: 'métricas autorizadas, hoje os passos' },
+				{ title: 'Pulse Commit', text: 'automação no celular envia o total do dia' },
+				{ title: 'Webhook', text: 'HTTPS autenticado por token, num Worker da Cloudflare' },
+				{ title: 'Validação', text: 'datas, unidades e fuso; dado ausente é desconhecido, nunca zero' },
+				{ title: 'D1', text: 'gravação idempotente: o total do dia é substituído, não somado' },
+				{ title: 'Leitura e dashboard', text: 'API autenticada e painel semanal', tag: 'planejado' },
+			],
+			note: 'Reconciliação automática, arquitetura medalhão lógica e novas métricas também estão planejadas. O que está no diagrama sem a etiqueta já roda.',
+		},
+		vault: {
+			caption: 'das notas ao cofre versionado',
+			steps: [
+				{ title: 'Notas', text: 'Markdown com metadados em YAML' },
+				{ title: 'Filtro', text: 'CPF e cartão barrados por código (dígito verificador e Luhn), no CI e no pré-commit' },
+				{ title: 'Git', text: 'fonte única, versionada, com o vault preso a uma tag do esquema' },
+				{ title: 'Índice e vetores', text: 'derivados e descartáveis, reconstruídos a cada push', tag: 'em construção' },
+				{ title: 'MCP', text: 'ChatGPT, Claude e outros projetos leem do mesmo vault', tag: 'em construção' },
+			],
+			note: 'O vault é privado. Esquema e validação em CI vêm primeiro; busca, MCP de leitura e triagem automática vêm depois.',
+		},
+		ecosystem: {
+			caption: 'o repositório como quadro de coordenação',
+			steps: [
+				{ title: 'Repositório', text: 'fonte de verdade, com uma constituição versionada (AGENTS.md)' },
+				{ title: 'Rotinas', text: 'diárias e semanais; scripts para o previsível, IA só para julgamento' },
+				{ title: 'Reivindicação', text: 'criação exclusiva de arquivo impede duas rotinas na mesma tarefa' },
+				{ title: 'Assistentes', text: 'ChatGPT, Claude e outros leem e escrevem do mesmo jeito' },
+				{ title: 'Projetos', text: 'Sabiá, Segundo Cérebro e outros, só por resumos autorizados' },
+			],
+			note: 'O que está apenas configurado não é tratado como validado. O repositório é privado porque guarda dados pessoais.',
+		},
 	},
 	/** Modais de detalhe: resumo no topo e links entre experiência e projeto. */
 	dialog: {
@@ -100,7 +134,7 @@ export const pt = {
 		contact: 'Contato',
 	},
 	hero: {
-		status: 'Aberto a oportunidades',
+		status: 'Estagiário no BTG Pactual · a partir de jan/2027',
 		headline: 'Engenharia de Software · IA Generativa · Backend',
 		intro:
 			'Estudante de Engenharia de Software. Desenvolvo sistemas backend e aplicações com IA generativa, do levantamento de requisitos até a produção.',
@@ -279,6 +313,10 @@ export const pt = {
 			ledger: 'Extratos → visão da casa',
 			league: 'Tarefas → pontos → ranking',
 			voice: 'Voz → IA → resposta',
+			graph: 'Revisão → grafo de conceitos',
+			vault: 'Notas → filtro → cofre em Git',
+			hub: 'Repositório → agentes → projetos',
+			pulse: 'Celular → webhook → banco',
 			site: 'Conteúdo → 3 idiomas → 2 temas',
 		},
 		readMore: 'Ver detalhes',

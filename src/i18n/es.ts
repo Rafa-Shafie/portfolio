@@ -59,6 +59,40 @@ export const es: Dictionary = {
 			areasTitle: 'Áreas cubiertas',
 			areas: ['Inventario', 'Producción', 'Ventas', 'Facturación', 'Personas', 'Finanzas'],
 		},
+		saude: {
+			caption: 'del celular a la base de datos, en la ingesta de pasos',
+			steps: [
+				{ title: 'Apple Health', text: 'métricas autorizadas, por ahora los pasos' },
+				{ title: 'Pulse Commit', text: 'una automatización en el celular envía el total del día' },
+				{ title: 'Webhook', text: 'HTTPS autenticado por token, en un Worker de Cloudflare' },
+				{ title: 'Validación', text: 'fechas, unidades y zona horaria; un dato ausente es desconocido, nunca cero' },
+				{ title: 'D1', text: 'escritura idempotente: el total del día se reemplaza, no se suma' },
+				{ title: 'Lectura y dashboard', text: 'API autenticada y panel semanal', tag: 'planificado' },
+			],
+			note: 'La conciliación automática, la arquitectura medallón lógica y nuevas métricas también están planificadas. Lo que está en el diagrama sin la etiqueta ya funciona.',
+		},
+		vault: {
+			caption: 'de las notas a la bóveda versionada',
+			steps: [
+				{ title: 'Notas', text: 'Markdown con metadatos en YAML' },
+				{ title: 'Filtro', text: 'CPF y tarjeta bloqueados por código (dígito verificador y Luhn), en el CI y el pre-commit' },
+				{ title: 'Git', text: 'fuente única, versionada, con la bóveda fijada a una etiqueta del esquema' },
+				{ title: 'Índice y vectores', text: 'derivados y descartables, reconstruidos en cada push', tag: 'en construcción' },
+				{ title: 'MCP', text: 'ChatGPT, Claude y otros proyectos leen de la misma bóveda', tag: 'en construcción' },
+			],
+			note: 'La bóveda es privada. Primero van el esquema y la validación en el CI; después, la búsqueda, un MCP de lectura y la clasificación automática.',
+		},
+		ecosystem: {
+			caption: 'el repositorio como tablero de coordinación',
+			steps: [
+				{ title: 'Repositorio', text: 'fuente de verdad, con una constitución versionada (AGENTS.md)' },
+				{ title: 'Rutinas', text: 'diarias y semanales; scripts para lo predecible, IA solo para el juicio' },
+				{ title: 'Reclamo', text: 'la creación exclusiva de archivo impide que dos rutinas tomen la misma tarea' },
+				{ title: 'Asistentes', text: 'ChatGPT, Claude y otros leen y escriben del mismo modo' },
+				{ title: 'Proyectos', text: 'Sabiá, Segundo Cerebro y otros, solo mediante resúmenes autorizados' },
+			],
+			note: 'Lo que solo está configurado no se trata como validado. El repositorio es privado porque guarda datos personales.',
+		},
 	},
 	dialog: {
 		summary: 'Resumen',
@@ -93,7 +127,7 @@ export const es: Dictionary = {
 		contact: 'Contacto',
 	},
 	hero: {
-		status: 'Abierto a oportunidades',
+		status: 'Pasante en BTG Pactual · desde ene/2027',
 		headline: 'Ingeniería de Software · IA Generativa · Backend',
 		intro:
 			'Estudiante de Ingeniería de Software. Desarrollo sistemas backend y aplicaciones con IA generativa, desde el levantamiento de requisitos hasta producción.',
@@ -271,6 +305,10 @@ export const es: Dictionary = {
 			ledger: 'Extractos → visión del hogar',
 			league: 'Tareas → puntos → ranking',
 			voice: 'Voz → IA → respuesta',
+			graph: 'Revisión → grafo de conceptos',
+			vault: 'Notas → filtro → bóveda en Git',
+			hub: 'Repositorio → agentes → proyectos',
+			pulse: 'Celular → webhook → base de datos',
 			site: 'Contenido → 3 idiomas → 2 temas',
 		},
 		readMore: 'Ver detalles',

@@ -12,10 +12,14 @@ import WalletIcon from 'bootstrap-icons/icons/wallet2.svg';
 import TrophyIcon from 'bootstrap-icons/icons/trophy.svg';
 import MicIcon from 'bootstrap-icons/icons/mic.svg';
 import WindowIcon from 'bootstrap-icons/icons/window.svg';
+import GraphIcon from 'bootstrap-icons/icons/bezier2.svg';
+import VaultIcon from 'bootstrap-icons/icons/journal-bookmark.svg';
+import HubIcon from 'bootstrap-icons/icons/hdd-network.svg';
+import PulseIcon from 'bootstrap-icons/icons/heart-pulse.svg';
 
 interface Props {
 	category: 'ai' | 'backend' | 'data' | 'frontend';
-	variant?: 'assistant' | 'map' | 'model' | 'ledger' | 'league' | 'voice' | 'site';
+	variant?: 'assistant' | 'map' | 'model' | 'ledger' | 'league' | 'voice' | 'site' | 'graph' | 'vault' | 'hub' | 'pulse';
 	/** Torna o id do padrão de grade único na página. */
 	uid: string;
 	/** Rótulo do canto, ex.: "IA / 01". */
@@ -83,6 +87,34 @@ const star = Array.from({ length: 10 }, (_, i) => {
 
 // VoxAssist: onda de voz → IA → balão de resposta
 const wave = [10, 22, 34, 18, 40, 26, 14, 30, 12];
+
+// Sabiá: revisão espaçada (a curva de esquecimento volta ao topo a cada revisão) e o grafo de conceitos
+const graphNodes = [
+	[196, 56],
+	[246, 42],
+	[282, 88],
+	[232, 100],
+	[204, 124],
+	[268, 124],
+];
+const graphEdges = [
+	[0, 1], [1, 2], [0, 3], [3, 2], [3, 4], [3, 5], [2, 5],
+];
+
+// Segundo Cérebro: notas → filtro de dados sensíveis → cofre em Git (commits e uma ramificação)
+const notes = [38, 72, 106];
+const vaultFlows = ['M72 52H92V92H100', 'M72 86H92V92', 'M72 120H92V92'];
+const commits = [172, 204, 236, 268];
+const hexagon = '125,70 143,81 143,103 125,114 107,103 107,81';
+
+// Ecossistema: o repositório no centro e seis agentes e projetos ao redor
+const orbit = Array.from({ length: 6 }, (_, i) => {
+	const angle = (Math.PI / 3) * i - Math.PI / 6;
+	return [160 + 100 * Math.cos(angle), 88 + 42 * Math.sin(angle)];
+});
+
+// Saúde: celular → batimento → Worker → banco
+const heartbeat = 'M70 92H86L93 68L103 114L111 80L117 92H146';
 
 // Portfólio (e genérico de Frontend): este site em miniatura, numa janela de navegador
 const site = variant === 'site' || (!variant && category === 'frontend');
@@ -240,6 +272,107 @@ const siteCards = [50, 125, 200];
 		}
 
 		{
+			variant === 'graph' && (
+				<g>
+					<path d="M20 126H150" class="text-line" />
+					<path d="M24 52C34 52 42 94 54 114V72C66 72 76 100 88 114V86C100 86 110 104 122 114V98C130 98 136 108 144 112" class="accent-line" />
+					{graphEdges.map(([a, b]) => (
+						<path d={`M${graphNodes[a].join(' ')}L${graphNodes[b].join(' ')}`} class="line" />
+					))}
+					{graphEdges.map(([a, b]) => (
+						<path d={`M${graphNodes[a].join(' ')}L${graphNodes[b].join(' ')}`} class="flow" />
+					))}
+					{graphNodes.map(([x, y], i) =>
+						i === 3 ? (
+							<g class="core">
+								<circle cx={x} cy={y} r="14" class="core-ring" />
+								<circle cx={x} cy={y} r="5" class="accent-fill" />
+							</g>
+						) : (
+							<circle cx={x} cy={y} r={i === 0 || i === 2 ? 10 : 7} class="node" />
+						),
+					)}
+				</g>
+			)
+		}
+
+		{
+			variant === 'vault' && (
+				<g>
+					{vaultFlows.map((d) => (
+						<path d={d} class="line" />
+					))}
+					{vaultFlows.map((d) => (
+						<path d={d} class="flow" />
+					))}
+					{notes.map((y) => (
+						<g>
+							<rect x="18" y={y - 14} width="54" height="28" rx="4" class="node" />
+							<path d={`M26 ${y - 4}H56M26 ${y + 4}H48`} class="text-line" />
+						</g>
+					))}
+					<g class="core">
+						<polygon points={hexagon} class="core-ring" />
+						<path d="M118 92L123 97L133 86" class="accent-line thin" />
+					</g>
+					<path d="M143 92H300" class="line" />
+					<path d="M143 92H300" class="flow" />
+					<path d="M204 92Q216 62 236 62H252Q264 62 268 92" class="accent-line thin" />
+					{commits.map((x) => (
+						<circle cx={x} cy="92" r="6" class="node" />
+					))}
+					<circle cx="236" cy="62" r="6" class="accent-fill" />
+					<circle cx="252" cy="62" r="6" class="node" />
+				</g>
+			)
+		}
+
+		{
+			variant === 'hub' && (
+				<g>
+					<ellipse cx="160" cy="88" rx="100" ry="42" class="ring" />
+					{orbit.map(([x, y]) => (
+						<path d={`M160 88L${x.toFixed(1)} ${y.toFixed(1)}`} class="line" />
+					))}
+					{orbit.map(([x, y]) => (
+						<path d={`M160 88L${x.toFixed(1)} ${y.toFixed(1)}`} class="flow" />
+					))}
+					{orbit.map(([x, y], i) => (
+						<rect x={(x - 16).toFixed(1)} y={(y - 10).toFixed(1)} width="32" height="20" rx="5" class={i === 1 ? 'core-ring' : 'node'} />
+					))}
+					<g class="core">
+						<circle cx="160" cy="88" r="22" class="core-ring" />
+						<path d="M150 82H170M150 88H170M150 94H162" class="accent-line thin" />
+					</g>
+				</g>
+			)
+		}
+
+		{
+			variant === 'pulse' && (
+				<g>
+					{['M146 92H160', 'M204 92H236'].map((d) => (
+						<path d={d} class="line" />
+					))}
+					{['M146 92H160', 'M204 92H236'].map((d) => (
+						<path d={d} class="flow" />
+					))}
+					<rect x="22" y="48" width="42" height="76" rx="8" class="node" />
+					<path d="M36 114H50" class="text-line" />
+					<path d="M32 70H54M32 80H48" class="text-line" />
+					<path d={heartbeat} class="accent-line" />
+					<g class="core">
+						<rect x="160" y="70" width="44" height="44" rx="8" class="core-ring" />
+						<path d="M172 86H192M172 94H192M172 102H184" class="text-line" />
+					</g>
+					<path d="M242 82V122A24 6 0 0 0 290 122V82" class="node" />
+					<ellipse cx="266" cy="82" rx="24" ry="6" class="node" />
+					<path d="M242 102A24 6 0 0 0 290 102" class="text-line" />
+				</g>
+			)
+		}
+
+		{
 			variant === 'voice' && (
 				<g>
 					{['M100 90H126', 'M170 90H204'].map((d) => (
@@ -351,6 +484,14 @@ const siteCards = [50, 125, 200];
 			<TrophyIcon class="signal" />
 		) : variant === 'voice' ? (
 			<MicIcon class="signal" />
+		) : variant === 'graph' ? (
+			<GraphIcon class="signal" />
+		) : variant === 'vault' ? (
+			<VaultIcon class="signal" />
+		) : variant === 'hub' ? (
+			<HubIcon class="signal" />
+		) : variant === 'pulse' ? (
+			<PulseIcon class="signal" />
 		) : site ? (
 			<WindowIcon class="signal" />
 		) : (
