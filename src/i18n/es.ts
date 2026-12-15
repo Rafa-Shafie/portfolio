@@ -161,7 +161,7 @@ export const es: Dictionary = {
 		nowTag: 'En evolución',
 		now: [
 			{ title: 'Backend con Java', text: 'Java, programación orientada a objetos y Spring Boot en el bootcamp DIO · Itaú.' },
-			{ title: 'Ingeniería de IA', text: 'Carrera de Especialista en IA en Alura, empezando por la base de Python aplicado a la IA, rumbo a agentes, RAG y operación de LLMs.' },
+			{ title: 'Ingeniería de IA', text: 'Carrera de Especialista en IA en Alura, rumbo a agentes, RAG y operación de LLMs.' },
 			{ title: 'Inglés', text: 'Estudio continuo en Kumon, con foco en lectura, gramática y ampliación de vocabulario.' },
 		],
 		listTitle: 'Formación y cursos',
