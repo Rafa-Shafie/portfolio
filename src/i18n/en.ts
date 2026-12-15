@@ -161,7 +161,7 @@ export const en: Dictionary = {
 		nowTag: 'Growing',
 		now: [
 			{ title: 'Backend with Java', text: 'Java, object-oriented programming and Spring Boot in the DIO · Itaú bootcamp.' },
-			{ title: 'AI engineering', text: 'The AI Specialist career track at Alura, starting with Python applied to AI and moving on to agents, RAG and LLM operations.' },
+			{ title: 'AI engineering', text: 'The AI Specialist career track at Alura, heading toward agents, RAG and LLM operations.' },
 			{ title: 'English', text: 'Ongoing study at Kumon, focused on reading, grammar and building vocabulary.' },
 		],
 		listTitle: 'Education and courses',

@@ -19,7 +19,6 @@ stage:
   es: "Vault en uso · esquema y CI en construcción · datos privados, aún sin repositorio público"
 art: assistant
 order: 8
-featured: true
 stack:
   - TypeScript
   - Cloudflare Workers

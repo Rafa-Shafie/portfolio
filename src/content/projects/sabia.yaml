@@ -1,6 +1,6 @@
 # Sabiá: plataforma de estudos pessoal, usuário único, em uso. Construída com o Claude Code sob
-# orientação do Rafael (ele aprova planos e ADRs). Repositório hoje privado; a intenção é torná-lo
-# público (README, ADRs e dados sintéticos). Quando virar público, preencher `repo` abaixo.
+# orientação do Rafael (ele aprova planos e ADRs). Repositório público (README, ADRs e dados
+# sintéticos); os dados reais de estudo ficam só na instância pessoal.
 # Privacidade: nada de nota, conceito ou histórico de estudo reais.
 title:
   pt: "Sabiá"
@@ -15,11 +15,12 @@ alsoIn: [backend]
 kind: personal
 status: progress
 stage:
-  pt: "Em uso pessoal · fase de revisão fechando · repositório privado, a ser aberto"
-  en: "In personal use · review phase wrapping up · private repository, to be opened"
-  es: "En uso personal · fase de revisión cerrándose · repositorio privado, por abrir"
+  pt: "Em uso pessoal · fase de revisão fechando"
+  en: "In personal use · review phase wrapping up"
+  es: "En uso personal · fase de revisión cerrándose"
 art: model
 order: 7
+repo: https://github.com/Rafa-Shafie/plataforma-estudos
 featured: true
 stack:
   - Python
