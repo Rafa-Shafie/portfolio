@@ -1,0 +1,26 @@
+company: BTG Pactual
+role:
+  pt: Estagiário · IT Onboarding (início em 18/01/2027)
+  en: Intern · IT Onboarding (starting on 01/18/2027)
+  es: Pasante · IT Onboarding (inicio el 18/01/2027)
+start: 2027-01
+summary:
+  pt: Estágio regular na área de IT Onboarding, em regime híbrido, que começa em janeiro de 2027. Terceira passagem pelo BTG Pactual.
+  en: A regular internship in the IT Onboarding area, on a hybrid schedule, starting in January 2027. My third stint at BTG Pactual.
+  es: Pasantía regular en el área de IT Onboarding, en régimen híbrido, que empieza en enero de 2027. Mi tercer paso por BTG Pactual.
+# O estágio ainda não começou: os destaques descrevem o escopo previsto, não entregas.
+highlights:
+  pt:
+    - "Escopo previsto: auxiliar no desenvolvimento de novas ferramentas e sistemas da área."
+    - "Escopo previsto: apoiar a análise de bancos de dados e a análise dos processos."
+    - "Escopo previsto: elaborar relatórios de acompanhamento junto ao gestor."
+  en:
+    - "Planned scope: help develop new tools and systems for the area."
+    - "Planned scope: support database analysis and process analysis."
+    - "Planned scope: write progress reports together with the manager."
+  es:
+    - "Alcance previsto: ayudar en el desarrollo de nuevas herramientas y sistemas del área."
+    - "Alcance previsto: apoyar el análisis de bases de datos y el análisis de procesos."
+    - "Alcance previsto: elaborar informes de seguimiento junto con el gestor."
+stack:
+  - SQL

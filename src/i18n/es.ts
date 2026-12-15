@@ -124,7 +124,7 @@ export const es: Dictionary = {
 			'Soy estudiante de Ingeniería de Software en Estácio, con foco en desarrollo backend e IA aplicada.',
 			'Mi primera experiencia desarrollando software en equipo fue en Fluxo Consultoria, la empresa júnior de la UFRJ. Allí también participé en un proyecto de levantamiento de requisitos y modelado de datos.',
 			'En mi primera pasantía en BTG Pactual, participé en Manhattan Real Estate, trabajando en el tratamiento de datos y en la construcción de un dashboard para el análisis de inmuebles. En la segunda, desarrollé desde cero Atlas, un asistente de IA para el onboarding bancario que llegó a producción y empezó a ser utilizado por el equipo.',
-			'Busco una pasantía en desarrollo backend o IA y estoy abierto a proyectos freelance.',
+			'En enero de 2027 empiezo una pasantía en BTG Pactual, en el área de IT Onboarding, y sigo abierto a proyectos freelance.',
 		],
 		contributionsTitle: 'Lo que aporto a un equipo',
 		contributions: [
@@ -160,7 +160,7 @@ export const es: Dictionary = {
 		intro: 'Mi formación, los cursos que completé y lo que estoy estudiando ahora.',
 		nowTag: 'En evolución',
 		now: [
-			{ title: 'Backend con Java', text: 'Java, programación orientada a objetos y Spring Boot en el bootcamp DIO · Itaú y en la carrera de back-end de Alura.' },
+			{ title: 'Backend con Java', text: 'Java, programación orientada a objetos y Spring Boot en el bootcamp DIO · Itaú.' },
 			{ title: 'Ingeniería de IA', text: 'Carrera de Especialista en IA en Alura, empezando por la base de Python aplicado a la IA, rumbo a agentes, RAG y operación de LLMs.' },
 			{ title: 'Inglés', text: 'Estudio continuo en Kumon, con foco en lectura, gramática y ampliación de vocabulario.' },
 		],

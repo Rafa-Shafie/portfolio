@@ -44,7 +44,7 @@ export const skillGroups: SkillGroup[] = [
 				id: 'frameworks',
 				items: [
 					...s('FastAPI', 'Node.js', 'NestJS'),
-					// Em formação no bootcamp DIO · Itaú (e na carreira de back-end da Alura)
+					// Em formação no bootcamp DIO · Itaú
 					{ name: 'Spring Boot · Spring Data', learning: true },
 					{ name: 'Spring Security', learning: true },
 					{ name: 'Spring Cloud OpenFeign', learning: true },

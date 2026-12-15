@@ -1,0 +1,99 @@
+# placar-eventos (antes Liga Familiar Gamificada): exercício de aprendizado declarado, com escopo
+# congelado nos ADRs 007, 012 e 013 (15/12/2026). Postgres com volume e event sourcing medido contra
+# SQL direto. Repositório público.
+# Status honesto: só a infraestrutura (fatia 0) e as decisões (ADRs) existem; não há código de domínio
+# nem medição. As metas são metas, não resultados. Pausado até o Agente de candidaturas e o Satélite
+# AIOps avançarem. Sem demo, sem hospedagem e sem usuários reais.
+# Privacidade: sem os nomes dos membros da família.
+title:
+  pt: "placar-eventos"
+  en: "placar-eventos"
+  es: "placar-eventos"
+description:
+  pt: "Exercício de aprendizado para medir antes de otimizar e modelar estado como eventos: um placar de tarefas domésticas serve de pretexto para estudar Postgres com milhões de eventos e comparar event sourcing com SQL direto."
+  en: "A learning exercise in measuring before optimizing and modeling state as events: a household chore scoreboard is the pretext to study Postgres with millions of events and compare event sourcing with plain SQL."
+  es: "Ejercicio de aprendizaje para medir antes de optimizar y modelar el estado como eventos: un marcador de tareas domésticas sirve de pretexto para estudiar Postgres con millones de eventos y comparar event sourcing con SQL directo."
+category: backend
+kind: personal
+status: progress
+stage:
+  pt: "Pausado · infraestrutura e ADRs prontos, domínio ainda não começou"
+  en: "Paused · infrastructure and ADRs done, domain not started yet"
+  es: "Pausado · infraestructura y ADRs listos, dominio aún no empezó"
+art: league
+order: 6
+repo: https://github.com/Rafa-Shafie/placar-eventos
+# As 5 do cartão; Testcontainers e GitHub Actions (planejados) ficam no techDetails
+stack:
+  - Java 21
+  - Spring Boot 4
+  - PostgreSQL 18
+  - Flyway
+  - Docker Compose
+details:
+  intro:
+    pt: "Um exercício de aprendizado declarado, não um produto. As tarefas com pontos são só o pretexto: num razão de pontos, uma tabela append-only com SUM já resolve o placar. Mesmo assim, o projeto vai implementar event sourcing e medir o custo contra o SQL direto, e o relatório final vai dizer quando cada forma compensa. Se o SQL vencer em tudo, esse é o resultado."
+    en: "A declared learning exercise, not a product. Chores worth points are only the pretext: in a points ledger, an append-only table with SUM already solves the scoreboard. Even so, the project will implement event sourcing and measure its cost against plain SQL, and the final report will say when each approach pays off. If SQL wins everywhere, that is the result."
+    es: "Un ejercicio de aprendizaje declarado, no un producto. Las tareas con puntos son solo el pretexto: en un libro de puntos, una tabla append-only con SUM ya resuelve el marcador. Aun así, el proyecto va a implementar event sourcing y medir su costo frente al SQL directo, y el informe final va a decir cuándo compensa cada forma. Si el SQL gana en todo, ese es el resultado."
+  sections:
+    - heading: { pt: "Como é construído", en: "How it is built", es: "Cómo se construye" }
+      text:
+        pt: "Duas frentes de estudo: desempenho de consulta com volume, medido antes e depois de cada técnica, e event sourcing com projeções reconstruíveis. O modelo está decidido: uma tabela única de eventos imutáveis (TarefaConcluida, PenalidadeAplicada e ConclusaoEstornada), com o estorno vinculado ao evento original e um índice único contra estorno duplicado. Cada evento terá duas linhas do tempo, quando aconteceu e quando o sistema soube; o replay segue a ordem do id e os horários são convertidos para America/Sao_Paulo na consulta. Não há login, hospedagem nem usuários reais. O desenvolvimento avança em fatias verticais, e cada decisão fica registrada em um ADR (Architecture Decision Record)."
+        en: "Two lines of study: query performance at volume, measured before and after each technique, and event sourcing with rebuildable projections. The model is decided: a single table of immutable events (TarefaConcluida, PenalidadeAplicada and ConclusaoEstornada), with each reversal linked to the original event and a unique index against duplicate reversals. Every event will have two timelines, when it happened and when the system learned about it; replay follows the id order and timestamps are converted to America/Sao_Paulo at query time. There is no login, hosting or real users. Development moves in vertical slices, and every decision is recorded in an ADR (Architecture Decision Record)."
+        es: "Dos frentes de estudio: rendimiento de consultas con volumen, medido antes y después de cada técnica, y event sourcing con proyecciones reconstruibles. El modelo está decidido: una tabla única de eventos inmutables (TarefaConcluida, PenalidadeAplicada y ConclusaoEstornada), con la reversión vinculada al evento original y un índice único contra reversiones duplicadas. Cada evento tendrá dos líneas de tiempo, cuándo ocurrió y cuándo lo supo el sistema; el replay sigue el orden del id y los horarios se convierten a America/Sao_Paulo en la consulta. No hay login, hosting ni usuarios reales. El desarrollo avanza en vertical slices, y cada decisión queda registrada en un ADR (Architecture Decision Record)."
+    - heading: { pt: "Já implementado", en: "Already built", es: "Ya implementado" }
+      items:
+        pt:
+          - "Ambiente reproduzível com Docker Compose: PostgreSQL 18 com versão fixada, volume persistente e healthcheck."
+          - "Spring Boot 4 conectado ao banco, com o Flyway como único dono do schema; o Hibernate só valida o mapeamento."
+          - "Configuração e segredos fora do código."
+          - "13 ADRs, incluindo a justificativa do event sourcing e o corte de escopo."
+        en:
+          - "A reproducible environment with Docker Compose: PostgreSQL 18 with a pinned version, a persistent volume and a healthcheck."
+          - "Spring Boot 4 connected to the database, with Flyway as the single owner of the schema; Hibernate only validates the mapping."
+          - "Configuration and secrets kept out of the code."
+          - "13 ADRs, including the rationale for event sourcing and the scope cut."
+        es:
+          - "Entorno reproducible con Docker Compose: PostgreSQL 18 con versión fijada, volumen persistente y healthcheck."
+          - "Spring Boot 4 conectado a la base de datos, con Flyway como único dueño del schema; Hibernate solo valida el mapeo."
+          - "Configuración y secretos fuera del código."
+          - "13 ADRs, incluida la justificación del event sourcing y el recorte de alcance."
+    - heading: { pt: "Planejado (ainda não implementado)", en: "Planned (not built yet)", es: "Planificado (todavía no implementado)" }
+      items:
+        pt:
+          - "Fatia 1: registrar uma conclusão como evento e ver o placar da semana, com API, tela mínima, testes de integração com Testcontainers e PostgreSQL real (sem H2) e CI no GitHub Actions."
+          - "Fatia 2: penalidade e estorno, e o placar como projeção reconstruível por replay, com prova de que replay e projeção incremental dão o mesmo resultado."
+          - "Fatia 3: gerador de dados sintéticos com semente fixa, estornos e registros tardios: 2 anos de eventos, com 100 mil e 1 milhão (10 milhões só se o notebook aguentar)."
+          - "Fatia 4: medição de 8 consultas fixas, com EXPLAIN (ANALYZE, BUFFERS) e o tempo de replay completo em cada volume."
+          - "Fatia 5: índices medidos antes e depois, e um relatório final comparando SQL direto, projeção incremental e replay completo."
+          - "Metas, não resultados: o relatório responde quando o event sourcing compensa, com números reproduzíveis."
+        en:
+          - "Slice 1: record a completion as an event and see the weekly scoreboard, with an API, a minimal UI, integration tests with Testcontainers and a real PostgreSQL (no H2), and CI on GitHub Actions."
+          - "Slice 2: penalties and reversals, and the scoreboard as a projection rebuildable by replay, with proof that replay and incremental projection give the same result."
+          - "Slice 3: a synthetic data generator with a fixed seed, reversals and late-arriving records: 2 years of events, at 100 thousand and 1 million (10 million only if the laptop can handle it)."
+          - "Slice 4: measurement of 8 fixed queries, with EXPLAIN (ANALYZE, BUFFERS) and the full replay time at each volume."
+          - "Slice 5: indexes measured before and after, and a final report comparing plain SQL, incremental projection and full replay."
+          - "Targets, not results: the report answers when event sourcing pays off, with reproducible numbers."
+        es:
+          - "Etapa 1: registrar una tarea completada como evento y ver el marcador de la semana, con API, pantalla mínima, pruebas de integración con Testcontainers y PostgreSQL real (sin H2) y CI en GitHub Actions."
+          - "Etapa 2: penalización y reversión, y el marcador como proyección reconstruible por replay, con prueba de que replay y proyección incremental dan el mismo resultado."
+          - "Etapa 3: generador de datos sintéticos con semilla fija, reversiones y registros tardíos: 2 años de eventos, con 100 mil y 1 millón (10 millones solo si el portátil lo aguanta)."
+          - "Etapa 4: medición de 8 consultas fijas, con EXPLAIN (ANALYZE, BUFFERS) y el tiempo de replay completo en cada volumen."
+          - "Etapa 5: índices medidos antes y después, e informe final que compara SQL directo, proyección incremental y replay completo."
+          - "Metas, no resultados: el informe responde cuándo compensa el event sourcing, con números reproducibles."
+    - heading: { pt: "Desafio até aqui", en: "Challenge so far", es: "Desafío hasta ahora" }
+      text:
+        pt: "A pergunta que guia o projeto: num razão de pontos, uma tabela append-only com SUM resolve, então por que gravar eventos e derivar o placar, e o que se ganha e se perde? Em vez de defender uma resposta, decidi medi-la (ADR-012). O escopo também mudou duas vezes antes de existir código de domínio: o produto multi-família com login saiu (ADR-007) e, em dezembro de 2026, cortei o projeto para cinco fatias e o renomeei (ADR-013), deixando de fora particionamento, rollups, snapshots e versionamento de eventos."
+        en: "The question that drives the project: in a points ledger, an append-only table with SUM is enough, so why store events and derive the scoreboard, and what do you gain and lose? Instead of defending an answer, I decided to measure it (ADR-012). The scope also changed twice before any domain code existed: the multi-family product with login was dropped (ADR-007) and, in December 2026, I cut the project down to five slices and renamed it (ADR-013), leaving out partitioning, rollups, snapshots and event versioning."
+        es: "La pregunta que guía el proyecto: en un libro de puntos, una tabla append-only con SUM es suficiente, entonces ¿por qué guardar eventos y derivar el marcador, y qué se gana y qué se pierde? En lugar de defender una respuesta, decidí medirla (ADR-012). El alcance también cambió dos veces antes de que existiera código de dominio: el producto multifamilia con login se descartó (ADR-007) y, en diciembre de 2026, recorté el proyecto a cinco etapas y lo renombré (ADR-013), dejando fuera particionamiento, rollups, snapshots y versionado de eventos."
+techDetails:
+  - label: { pt: "Backend", en: "Backend", es: "Backend" }
+    items: ["Java 21", "Spring Boot 4", "Spring Data JPA", "Maven"]
+  - label: { pt: "Dados", en: "Data", es: "Datos" }
+    items: ["PostgreSQL 18", "Flyway"]
+  - label: { pt: "Infraestrutura", en: "Infrastructure", es: "Infraestructura" }
+    items: ["Docker Compose"]
+  - label: { pt: "Decisões", en: "Decisions", es: "Decisiones" }
+    items: ["ADRs"]
+  - label: { pt: "Planejado", en: "Planned", es: "Planificado" }
+    items: ["Testcontainers", "GitHub Actions"]
