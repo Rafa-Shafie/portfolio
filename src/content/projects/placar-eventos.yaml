@@ -6,9 +6,9 @@
 # AIOps avançarem. Sem demo, sem hospedagem e sem usuários reais.
 # Privacidade: sem os nomes dos membros da família.
 title:
-  pt: "placar-eventos"
-  en: "placar-eventos"
-  es: "placar-eventos"
+  pt: "Placar Eventos"
+  en: "Placar Eventos"
+  es: "Placar Eventos"
 description:
   pt: "Exercício de aprendizado para medir antes de otimizar e modelar estado como eventos: um placar de tarefas domésticas serve de pretexto para estudar Postgres com milhões de eventos e comparar event sourcing com SQL direto."
   en: "A learning exercise in measuring before optimizing and modeling state as events: a household chore scoreboard is the pretext to study Postgres with millions of events and compare event sourcing with plain SQL."
