@@ -6,7 +6,7 @@ course:
 
 # ---------------------------------------------------------------------------------------------
 # Detalhes do "Ver detalhes" (modal), escritos a partir da página da carreira na Alura.
-# "Onde estou" muda conforme os cursos são concluídos: atualizar a cada etapa.
+# Só as etapas da carreira; o andamento fica fora, porque envelhece rápido.
 # ---------------------------------------------------------------------------------------------
 details:
   intro:
@@ -14,28 +14,23 @@ details:
     en: "An Alura career track that goes from Python programming for AI to running intelligent systems in production. It has four stages, a foundation and three levels, and each level ends with a hands-on checkpoint."
     es: "Carrera de Alura que va de la programación en Python para IA a la operación de sistemas inteligentes en producción. Tiene cuatro etapas, una base y tres niveles, y cada nivel termina con un checkpoint práctico."
   sections:
-    - heading: { pt: "Trilha", en: "Curriculum", es: "Ruta" }
+    - heading: { pt: "Etapas", en: "Stages", es: "Etapas" }
       items:
         pt:
-          - "Base: pensamento computacional e Python aplicado à IA, com manipulação de dados, APIs, modelos open source e LLMs."
-          - "Nível 1, produtividade e automação: assistentes e agentes no trabalho, automação de processos com n8n (fluxos, dados e bases de conhecimento), Langflow, Copilot Studio e Claude Cowork."
-          - "Nível 2, arquitetura de sistemas com agentes: RAG com embeddings e busca semântica, LangChain, LangGraph, protocolos como MCP, A2A e AG-UI, Hugging Face e CrewAI."
-          - "Nível 3, operação e governança: observabilidade de LLMs com Langfuse, MLflow, pipelines de IA em Azure, AWS e GCP, governança de IA, produto e empreendedorismo com IA."
+          - "Base: Python aplicado à IA"
+          - "Nível 1: produtividade e automação"
+          - "Nível 2: arquitetura de sistemas com agentes"
+          - "Nível 3: operação e governança"
         en:
-          - "Foundation: computational thinking and Python applied to AI, with data handling, APIs, open-source models and LLMs."
-          - "Level 1, productivity and automation: assistants and agents at work, process automation with n8n (workflows, data and knowledge bases), Langflow, Copilot Studio and Claude Cowork."
-          - "Level 2, agent-based system architecture: RAG with embeddings and semantic search, LangChain, LangGraph, protocols such as MCP, A2A and AG-UI, Hugging Face and CrewAI."
-          - "Level 3, operations and governance: LLM observability with Langfuse, MLflow, AI pipelines on Azure, AWS and GCP, AI governance, product and entrepreneurship with AI."
+          - "Foundation: Python applied to AI"
+          - "Level 1: productivity and automation"
+          - "Level 2: agent-based system architecture"
+          - "Level 3: operations and governance"
         es:
-          - "Base: pensamiento computacional y Python aplicado a la IA, con manejo de datos, APIs, modelos open source y LLMs."
-          - "Nivel 1, productividad y automatización: asistentes y agentes en el trabajo, automatización de procesos con n8n (flujos, datos y bases de conocimiento), Langflow, Copilot Studio y Claude Cowork."
-          - "Nivel 2, arquitectura de sistemas con agentes: RAG con embeddings y búsqueda semántica, LangChain, LangGraph, protocolos como MCP, A2A y AG-UI, Hugging Face y CrewAI."
-          - "Nivel 3, operación y gobernanza: observabilidad de LLMs con Langfuse, MLflow, pipelines de IA en Azure, AWS y GCP, gobernanza de IA, producto y emprendimiento con IA."
-    - heading: { pt: "Onde estou", en: "Where I am", es: "Dónde estoy" }
-      text:
-        pt: "Estou na base, terminando o curso de pensamento computacional. Depois vem Python aplicado à IA e, em seguida, o nível 1."
-        en: "I'm in the foundation stage, finishing the computational thinking course. Next comes Python applied to AI, followed by level 1."
-        es: "Estoy en la base, terminando el curso de pensamiento computacional. Después viene Python aplicado a la IA y, luego, el nivel 1."
+          - "Base: Python aplicado a la IA"
+          - "Nivel 1: productividad y automatización"
+          - "Nivel 2: arquitectura de sistemas con agentes"
+          - "Nivel 3: operación y gobernanza"
 
 techDetails:
   - label: { pt: "Linguagem", en: "Language", es: "Lenguaje" }
