@@ -16,9 +16,9 @@ alsoIn: [ai]
 kind: personal
 status: progress
 stage:
-  pt: "Desenho avançado · código ainda não começou"
-  en: "Advanced design · no code yet"
-  es: "Diseño avanzado · el código aún no empezó"
+  pt: "Desenho avançado · pausado, código não começou"
+  en: "Advanced design · paused, no code yet"
+  es: "Diseño avanzado · en pausa, sin código aún"
 art: ledger
 order: 5
 stack:
