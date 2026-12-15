@@ -9,7 +9,7 @@
  *   botão de onde a pessoa partiu, para ela não perder o lugar na página.
  * - As expectativas vêm dos YAML (ver content.ts): quais projetos têm experiência e resumo.
  */
-import { test, expect } from './fixtures';
+import { test, expect, showProject } from './fixtures';
 import { experiences, pages, projects } from './content';
 
 const linked = projects.filter((p) => p.details && p.experience);
@@ -20,6 +20,7 @@ test('abrir um modal põe o #id no endereço; fechar tira, sem criar histórico'
 	const before = await page.evaluate(() => history.length);
 	const [project] = projects.filter((p) => p.details);
 
+	await showProject(page, project.slug, project.category);
 	await page.locator(card(project.slug)).click();
 	await expect(page.locator(`#project-${project.slug}`)).toHaveAttribute('open');
 	await expect(page).toHaveURL(new RegExp(`#project-${project.slug}$`));
@@ -41,7 +42,10 @@ for (const { path } of pages) {
 
 test('do projeto para a experiência, e o foco volta ao cartão de origem', async ({ page }) => {
 	await page.goto('/');
+	// Sem rolagem suave, pelo mesmo motivo do teste dos cartões (projects.spec.ts)
+	await page.emulateMedia({ reducedMotion: 'reduce' });
 	for (const project of linked) {
+		await showProject(page, project.slug, project.category);
 		await page.locator(card(project.slug)).click();
 		await page.locator(`#project-${project.slug} a[data-dialog-link]`).click();
 

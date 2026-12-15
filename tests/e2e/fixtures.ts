@@ -85,19 +85,50 @@ export const horizontalOverflow = (page: Page) =>
 
 /**
  * Caixa do elemento depois que ele para de se mexer: a seção que entra na tela anima por 600ms
- * (ver Section.astro), e uma leitura no meio do caminho erraria o ponto.
+ * (ver Section.astro), e uma leitura no meio do caminho erraria o ponto. O html tem
+ * scroll-behavior: smooth, e a rolagem suave pode demorar a começar (o foco devolvido ao fechar um
+ * modal rola a página): por isso são quatro leituras iguais seguidas, e não duas.
  */
 export async function stableBox(locator: Locator) {
 	let previous = '';
-	for (let i = 0; i < 40; i++) {
+	let equal = 0;
+	for (let i = 0; i < 60; i++) {
 		const box = await locator.boundingBox();
 		const key = JSON.stringify(box);
-		if (box && key === previous) return box;
+		equal = box && key === previous ? equal + 1 : 0;
+		if (equal >= 3) return box!;
 		previous = key;
 		await locator.page().waitForTimeout(50);
 	}
 	throw new Error('elemento não parou de se mexer');
 }
+
+/**
+ * Deixa à vista o cartão de um projeto. A página abre no filtro "Destaques"; os outros projetos
+ * ficam escondidos até a pessoa escolher a área deles.
+ */
+export async function showProject(page: Page, slug: string, category: string) {
+	const card = page.locator(`#projects .card:has(#project-${slug})`);
+	if (await card.isVisible()) return;
+	await page.locator(`[data-project-filters] [data-filter="${category}"]`).click();
+	await expect(card).toBeVisible();
+	// A troca de filtro roda numa View Transition de 250 ms, e durante ela a página não recebe cliques
+	await page.waitForFunction(() => {
+		try {
+			return !document.documentElement.matches(':active-view-transition');
+		} catch {
+			return true; // navegador sem esse seletor: vale a espera fixa abaixo
+		}
+	});
+	await page.waitForTimeout(350);
+}
+
+/**
+ * Cartão de projeto pelo título, mesmo escondido pelo filtro (getByRole ignora o que está escondido,
+ * e os testes de texto e de tecnologias precisam ler todos os cartões).
+ */
+export const cardByTitle = (page: Page, title: string) =>
+	page.locator('#projects .card').filter({ has: page.locator('.card-title', { hasText: new RegExp(`^\\s*${escape(title)}\\s*$`) }) });
 
 /**
  * Clique real do mouse num ponto do elemento (por padrão, o centro). Usado nos cartões com área de

@@ -253,6 +253,7 @@ export const pt = {
 		filterLabel: 'Filtrar projetos por área',
 		categories: {
 			all: 'Todos',
+			featured: 'Destaques',
 			ai: 'IA',
 			backend: 'Backend',
 			data: 'Dados',

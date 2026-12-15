@@ -33,18 +33,21 @@ const t = useTranslations(locale);
 const categories = (['ai', 'backend', 'data', 'frontend'] as const).filter((c) =>
 	entries.some((e) => e.data.category === c || e.data.alsoIn?.includes(c)),
 );
+// O primeiro filtro (o que está ligado ao abrir a página) mostra só os destaques; os outros projetos
+// ficam nas suas áreas. Sem nenhum destaque, volta a ser "Todos".
+const first = entries.some((e) => e.data.featured) ? 'featured' : 'all';
 ---
 
 <Section id={id} number={number} label={t.projects.label} heading={t.projects.heading}>
 	<p slot="intro">{t.projects.intro}</p>
 
-	<!-- Filtros: só com JavaScript (sem ele, todos os projetos aparecem) e só se houver 2+ áreas -->
+	<!-- Filtros: só com JavaScript (sem ele, todos os projetos aparecem) e só se houver 2+ áreas. Ao abrir, "Destaques" está ligado -->
 	{
 		categories.length > 1 && (
 			<>
 				<div class="filters" role="group" aria-label={t.projects.filterLabel} data-project-filters hidden>
-					<button type="button" class="filter" data-filter="all" aria-pressed="true">
-						{t.projects.categories.all}
+					<button type="button" class="filter" data-filter={first} aria-pressed="true">
+						{t.projects.categories[first]}
 					</button>
 					{categories.map((c) => (
 						<button type="button" class="filter" data-filter={c} aria-pressed="false">
@@ -168,31 +171,35 @@ const categories = (['ai', 'backend', 'data', 'frontend'] as const).filter((c) =
 		group.hidden = false;
 		const buttons = [...group.querySelectorAll<HTMLButtonElement>('[data-filter]')];
 
+		// "featured" (Destaques) mostra os cartões com a classe .featured; "all", todos; uma área, os
+		// cartões que a têm em data-categories ("backend ai")
+		const matches = (card: HTMLElement, filter: string) =>
+			filter === 'all' ||
+			(filter === 'featured' ? card.classList.contains('featured') : (card.dataset.categories ?? '').split(' ').includes(filter));
+
+		// Liga um filtro: marca o botão (aria-pressed: o leitor de tela anuncia qual está ligado) e esconde
+		// os cartões que não combinam
+		const apply = (filter: string) => {
+			buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+			let shown = 0;
+			cards.forEach((card) => {
+				const match = matches(card, filter);
+				card.hidden = !match;
+				if (match) shown++;
+			});
+			// Anuncia quantos projetos ficaram visíveis. O parágrafo tem role="status": o leitor de tela lê
+			// sozinho quando o texto muda, sem tirar o foco do botão (é uma "live region").
+			// Intl.PluralRules conhece a regra de cada idioma: 1 → "one" (projeto), o resto → "other"
+			const form = new Intl.PluralRules(document.documentElement.lang).select(shown) === 'one' ? 'one' : 'other';
+			status.textContent = `${shown} ${status.dataset[form] ?? ''}`;
+			centerLastRow();
+		};
+
 		// Um ouvinte só no grupo, em vez de um por botão ("delegação de eventos"): o clique sobe do botão
 		// até o grupo, e closest() descobre qual botão foi clicado (mesmo clicando no texto dentro dele)
 		group.addEventListener('click', (event) => {
 			const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-filter]');
 			if (!button) return;
-			const filter = button.dataset.filter;
-			// aria-pressed: o leitor de tela anuncia qual filtro está ligado
-			buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-
-			const apply = () => {
-				let shown = 0;
-				// Cada cartão leva as áreas em data-categories ("backend ai"); esconde os que não têm a área
-				cards.forEach((card) => {
-					const match = filter === 'all' || (card.dataset.categories ?? '').split(' ').includes(filter ?? '');
-					card.hidden = !match;
-					if (match) shown++;
-				});
-				// Anuncia quantos projetos ficaram visíveis. O parágrafo tem role="status": o leitor de tela lê
-				// sozinho quando o texto muda, sem tirar o foco do botão (é uma "live region").
-				// Intl.PluralRules conhece a regra de cada idioma: 1 → "one" (projeto), o resto → "other"
-				const form = new Intl.PluralRules(document.documentElement.lang).select(shown) === 'one' ? 'one' : 'other';
-				status.textContent = `${shown} ${status.dataset[form] ?? ''}`;
-				centerLastRow();
-			};
-
 			/*
 			 * Transição suave (View Transitions API): o navegador fotografa os cartões, aplica a mudança e
 			 * anima da foto antiga para a nova. Cada cartão tem um view-transition-name próprio, então os
@@ -200,9 +207,31 @@ const categories = (['ai', 'backend', 'data', 'frontend'] as const).filter((c) =
 			 * no navegador, ou com menos movimento pedido, a troca é imediata, como antes.
 			 */
 			const smooth = 'startViewTransition' in document && matchMedia('(prefers-reduced-motion: no-preference)').matches;
-			if (smooth) document.startViewTransition(apply);
-			else apply();
+			const filter = button.dataset.filter ?? 'all';
+			if (smooth) document.startViewTransition(() => apply(filter));
+			else apply(filter);
 		});
+
+		/*
+		 * Um modal que mora num cartão escondido (link direto #project-..., ou o link "Projeto
+		 * relacionado" de uma experiência) não apareceria. O modal avisa com o evento "reveal-card" e, na
+		 * hora, o filtro vira o da primeira área do cartão, sem transição, para o cartão já estar à vista
+		 * quando o modal abrir.
+		 */
+		const reveal = (card: HTMLElement) => {
+			if (!card.hidden) return;
+			apply((card.dataset.categories ?? '').split(' ')[0] || 'all');
+		};
+		document.addEventListener('reveal-card', (event) => {
+			const card = (event.target as HTMLElement).closest<HTMLElement>('#projects .card');
+			if (card) reveal(card);
+		});
+
+		// Estado inicial: Destaques ligado. Quem chegou por um link direto já tem o modal aberto (o outro
+		// script abriu antes), então o cartão dele precisa continuar à vista
+		apply(buttons[0]?.dataset.filter ?? 'all');
+		const openCard = document.querySelector<HTMLElement>('#projects .card dialog[open]')?.closest<HTMLElement>('.card');
+		if (openCard) reveal(openCard);
 	}
 
 	/*

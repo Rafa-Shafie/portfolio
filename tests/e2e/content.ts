@@ -66,6 +66,8 @@ function readCollection<T>(name: string): T[] {
 const published = (item?: { draft?: boolean }) => !!item && !item.draft;
 
 export const projects = readCollection<Project>('projects').filter(published);
+/** Projetos em destaque: os que aparecem quando a página abre (filtro "Destaques"). */
+export const featuredProjects = projects.filter((p) => p.featured);
 export const experiences = readCollection<Experience>('experiences');
 
 interface Education {
