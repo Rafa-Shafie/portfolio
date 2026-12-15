@@ -1,0 +1,70 @@
+# Sabiá: plataforma de estudos pessoal, usuário único, em uso. Construída com o Claude Code sob
+# orientação do Rafael (ele aprova planos e ADRs). Repositório hoje privado; a intenção é torná-lo
+# público (README, ADRs e dados sintéticos). Quando virar público, preencher `repo` abaixo.
+# Privacidade: nada de nota, conceito ou histórico de estudo reais.
+title:
+  pt: "Sabiá"
+  en: "Sabiá"
+  es: "Sabiá"
+description:
+  pt: "Plataforma de estudos baseada em recuperação de memória: mede o que sei como um grafo de conceitos e organiza a revisão espaçada, pelo celular e por assistentes de IA."
+  en: "A study platform built on memory retrieval: it measures what I know as a graph of concepts and schedules spaced review, from my phone and through AI assistants."
+  es: "Plataforma de estudio basada en la recuperación de memoria: mide lo que sé como un grafo de conceptos y organiza la revisión espaciada, desde el celular y mediante asistentes de IA."
+category: ai
+alsoIn: [backend]
+kind: personal
+status: progress
+stage:
+  pt: "Em uso pessoal · fase de revisão fechando · repositório privado, a ser aberto"
+  en: "In personal use · review phase wrapping up · private repository, to be opened"
+  es: "En uso personal · fase de revisión cerrándose · repositorio privado, por abrir"
+art: model
+order: 7
+stack:
+  - Python
+  - FastAPI
+  - PostgreSQL
+  - Neo4j
+  - React
+details:
+  intro:
+    pt: "Uma ferramenta pessoal de estudo, de usuário único, que trata o conhecimento como um grafo de conceitos finos e usa prática de recuperação e revisão espaçada (FSRS) para fixá-lo, sem exigir que eu conheça as técnicas. Duas portas dão acesso aos mesmos casos de uso: uma PWA, para a revisão do dia no celular, e um servidor MCP, para despejar o que estudei numa conversa com ChatGPT ou Claude."
+    en: "A personal, single-user study tool that treats knowledge as a graph of fine-grained concepts and uses retrieval practice and spaced repetition (FSRS) to retain it, without requiring me to know the techniques. Two entry points reach the same use cases: a PWA, for the day's review on my phone, and an MCP server, for dumping what I studied into a conversation with ChatGPT or Claude."
+    es: "Una herramienta personal de estudio, de un solo usuario, que trata el conocimiento como un grafo de conceptos finos y usa práctica de recuperación y repaso espaciado (FSRS) para fijarlo, sin exigirme conocer las técnicas. Dos puertas dan acceso a los mismos casos de uso: una PWA, para el repaso del día en el celular, y un servidor MCP, para volcar lo que estudié en una conversación con ChatGPT o Claude."
+  sections:
+    - heading: { pt: "Decisões que defendo", en: "Decisions I stand behind", es: "Decisiones que defiendo" }
+      items:
+        pt:
+          - "Métrica, plano da semana e previsão de nota são calculados por código, nunca por IA; a IA só propõe, e tudo o que ela cria nasce como proposta que só eu aprovo, na PWA."
+          - "Monólito modular com núcleo hexagonal, e as camadas verificadas no CI; PWA e MCP chamam os mesmos casos de uso."
+          - "PostgreSQL como fonte da verdade e Neo4j só como projeção reconstruível, alimentada por outbox."
+          - "O MCP nunca aprova nada: só consulta e propõe; o login dele só abre o MCP."
+          - "Cada decisão tem um ADR (39 aceitos até 07/12/2026)."
+        en:
+          - "Metrics, the weekly plan and grade prediction are computed by code, never by AI; AI only proposes, and everything it creates starts as a proposal that only I approve, in the PWA."
+          - "A modular monolith with a hexagonal core, with layers enforced in CI; the PWA and the MCP call the same use cases."
+          - "PostgreSQL as the source of truth and Neo4j only as a rebuildable projection, fed through an outbox."
+          - "The MCP never approves anything: it only reads and proposes; its login opens the MCP and nothing else."
+          - "Every decision has an ADR (39 accepted as of 12/07/2026)."
+        es:
+          - "La métrica, el plan de la semana y la predicción de nota los calcula el código, nunca la IA; la IA solo propone, y todo lo que crea nace como propuesta que solo yo apruebo, en la PWA."
+          - "Monolito modular con núcleo hexagonal y capas verificadas en el CI; la PWA y el MCP llaman a los mismos casos de uso."
+          - "PostgreSQL como fuente de la verdad y Neo4j solo como proyección reconstruible, alimentada por outbox."
+          - "El MCP nunca aprueba nada: solo consulta y propone; su login solo abre el MCP."
+          - "Cada decisión tiene un ADR (39 aceptados al 07/12/2026)."
+    - heading: { pt: "Onde está agora", en: "Where it stands", es: "Dónde está ahora" }
+      text:
+        pt: "Em uso. O MCP já conectou ao ChatGPT e ao Claude, inclusive no iPhone, e a PWA foi instalada atrás de autenticação. Estou fechando a primeira fase (revisão), cujo critério de pronto é despejar o estudo por um assistente, ver virar proposta e revisar no celular por uma semana. Depois vêm evidência e erros, currículo e domínio. O projeto foi construído com o Claude Code: eu oriento, aprovo planos e ADRs e uso o resultado. O repositório hoje é privado; a ideia é abri-lo, com README, ADRs e dados sintéticos."
+        en: "In use. The MCP has already connected to ChatGPT and Claude, on iPhone too, and the PWA was installed behind authentication. I am wrapping up the first phase (review), whose acceptance criterion is dumping my study through an assistant, seeing it turn into a proposal and reviewing it on my phone for a week. Evidence and errors, curriculum and domain come next. The project is built with Claude Code: I steer it, approve plans and ADRs, and use the result. The repository is private today; the plan is to open it, with a README, ADRs and synthetic data."
+        es: "En uso. El MCP ya se conectó a ChatGPT y a Claude, también en iPhone, y la PWA se instaló detrás de autenticación. Estoy cerrando la primera fase (revisión), cuyo criterio de terminado es volcar el estudio por un asistente, verlo convertirse en propuesta y revisarlo en el celular durante una semana. Después vienen evidencia y errores, currículo y dominio. El proyecto se construye con Claude Code: yo oriento, apruebo planes y ADRs y uso el resultado. El repositorio hoy es privado; la idea es abrirlo, con README, ADRs y datos sintéticos."
+techDetails:
+  - label: { pt: "Back-end", en: "Backend", es: "Backend" }
+    items: ["Python", "FastAPI"]
+  - label: { pt: "Dados", en: "Data", es: "Datos" }
+    items: ["PostgreSQL", "Neo4j"]
+  - label: { pt: "Interfaces", en: "Interfaces", es: "Interfaces" }
+    items: ["React", "PWA", "MCP"]
+  - label: { pt: "Aprendizado", en: "Learning", es: "Aprendizaje" }
+    items: ["FSRS"]
+  - label: { pt: "Infraestrutura", en: "Infrastructure", es: "Infraestructura" }
+    items: ["Cloudflare Tunnel", "Cloudflare Access"]
