@@ -1,4 +1,4 @@
-# Cifra: projeto pessoal. Fase de design concluída, implementação começando (Fase 0).
+# Cifra: projeto pessoal. Desenho avançado (Constituição v4.1, 25 ADRs), ainda sem código: a Fase 0 não começou.
 # Privacidade: sem nomes nem casos reais da família; o repositório, quando existir, não terá
 # nenhum extrato real (a demo pública usa só dados sintéticos).
 # Rascunho até existir uma V0 com código: aparece no dev e no preview da Vercel, nunca em produção.
@@ -16,9 +16,9 @@ alsoIn: [ai]
 kind: personal
 status: progress
 stage:
-  pt: "Design concluído · implementação inicial"
-  en: "Design complete · early implementation"
-  es: "Diseño concluido · implementación inicial"
+  pt: "Desenho avançado · código ainda não começou"
+  en: "Advanced design · no code yet"
+  es: "Diseño avanzado · el código aún no empezó"
 art: ledger
 order: 5
 stack:
