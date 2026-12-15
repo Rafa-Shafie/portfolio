@@ -7,8 +7,8 @@
  *   inteiro. Envolver o cartão num <button> faria o leitor de tela ler o cartão todo como nome do botão.
  * - As expectativas vêm dos YAML (ver content.ts): quais projetos existem e em quais áreas.
  */
-import { test, expect, clickAt, css, focusableCount, labelled } from './fixtures';
-import { pages, projects, projectsIn, term } from './content';
+import { test, expect, clickAt, css, focusableCount, labelled, showProject, cardByTitle } from './fixtures';
+import { pages, projects, projectsIn, featuredProjects, term } from './content';
 
 const { t } = pages[0];
 // Áreas que têm pelo menos um projeto (principal ou alsoIn): cada uma vira um botão de filtro
@@ -22,12 +22,13 @@ const sorted = (list: string[]) => [...list].sort((a, b) => a.localeCompare(b));
  */
 async function filterBy(page: import('@playwright/test').Page, area: string) {
 	await page.locator(`[data-project-filters] [data-filter="${area}"]`).click();
-	const count = area === 'all' ? projects.length : projectsIn(area).length;
+	const count = area === 'featured' ? featuredProjects.length : projectsIn(area).length;
 	const label = new Intl.PluralRules('pt-BR').select(count) === 'one' ? t.projects.count.one : t.projects.count.other;
 	await expect(page.locator('[data-project-count]')).toHaveText(`${count} ${label}`);
 	// A troca roda dentro de uma View Transition, que aplica o filtro um pouco depois do clique. Se o
 	// filtro anterior tinha a mesma contagem, o texto acima já bate antes da troca: espera os cartões
-	if (area !== 'all') await expect(page.locator(`#projects .card:not([hidden]):not([data-categories~="${area}"])`)).toHaveCount(0);
+	if (area !== 'featured') await expect(page.locator(`#projects .card:not([hidden]):not([data-categories~="${area}"])`)).toHaveCount(0);
+	if (area === 'featured') await expect(page.locator('#projects .card:not([hidden]):not(.featured)')).toHaveCount(0);
 	await expect(page.locator('#projects .card:not([hidden])')).toHaveCount(count);
 }
 
@@ -39,6 +40,15 @@ test('todos os projetos publicados aparecem, com a seção no menu', async ({ pa
 	await expect(page.locator('#site-nav a[href="#projects"]')).toHaveCount(1);
 	await expect(page.locator('#projects .card')).toHaveCount(projects.length);
 	await expect(page.locator('#projects .draft')).toHaveCount(0);
+});
+
+test('a página abre nos destaques: os outros projetos ficam nas suas áreas', async ({ page }) => {
+	const filters = page.locator('[data-project-filters]');
+	await expect(filters.locator('[aria-pressed="true"]')).toHaveCount(1);
+	await expect(filters.locator('[data-filter="featured"]')).toHaveAttribute('aria-pressed', 'true');
+	await expect(filters.locator('[data-filter="featured"]')).toHaveText(t.projects.categories.featured);
+	await expect(page.locator('#projects .card:visible')).toHaveCount(featuredProjects.length);
+	await expect(page.locator('#projects .card:visible:not(.featured)')).toHaveCount(0);
 });
 
 test('filtros: um por área, marcados com aria-pressed e com a contagem anunciada', async ({ page }) => {
@@ -56,13 +66,14 @@ test('filtros: um por área, marcados com aria-pressed e com a contagem anunciad
 		await expect(filters.locator(`[data-filter="${area}"]`)).toHaveAttribute('aria-pressed', 'true');
 	}
 
-	await filterBy(page, 'all');
-	await expect(page.locator('#projects .card:visible')).toHaveCount(projects.length);
+	await filterBy(page, 'featured');
+	await expect(page.locator('#projects .card:visible')).toHaveCount(featuredProjects.length);
 });
 
 test('cada cartão: um só botão, clicável por inteiro, e o foco volta ao fechar', async ({ page }) => {
 	for (const project of projects.filter((p) => p.details && !p.details.draft)) {
-		const card = page.locator('#projects .card').filter({ has: page.getByRole('heading', { name: project.title.pt, exact: true }) });
+		await showProject(page, project.slug, project.category);
+		const card = cardByTitle(page, project.title.pt);
 		const button = card.locator('.more');
 		const dialog = page.locator(`#project-${project.slug}`);
 
@@ -89,12 +100,19 @@ test('galeria: trabalhos principais com o mesmo tamanho e destaque na borda', as
 	const featured = projects.filter((p) => p.featured);
 	const [regular] = projects.filter((p) => !p.featured);
 	expect(featured.length, 'há trabalhos em destaque').toBeGreaterThan(0);
+	// A página abre nos destaques: mede-os antes de trocar de filtro para chegar ao cartão comum
+	const widths = new Map<string, number>();
+	const borders = new Map<string, string>();
 	for (const project of featured) {
-		const width = (await card(project.slug).boundingBox())!.width;
-		expect(Math.abs(width - (await card(regular.slug).boundingBox())!.width), project.slug).toBeLessThan(1);
-		expect(await css(card(project.slug), 'border-top-color'), project.slug).not.toBe(
-			await css(card(regular.slug), 'border-top-color'),
-		);
+		widths.set(project.slug, (await card(project.slug).boundingBox())!.width);
+		borders.set(project.slug, await css(card(project.slug), 'border-top-color'));
+	}
+	await showProject(page, regular.slug, regular.category);
+	const regularWidth = (await card(regular.slug).boundingBox())!.width;
+	const regularBorder = await css(card(regular.slug), 'border-top-color');
+	for (const project of featured) {
+		expect(Math.abs(widths.get(project.slug)! - regularWidth), project.slug).toBeLessThan(1);
+		expect(borders.get(project.slug), project.slug).not.toBe(regularBorder);
 	}
 });
 
@@ -107,7 +125,7 @@ for (const [device, width] of [
 	test(`galeria (${device}): a última linha fica centralizada em todos os filtros`, async ({ page }) => {
 		await page.setViewportSize({ width, height: 900 });
 		const grid = page.locator('#projects ul.grid');
-		for (const filter of ['all', ...areas]) {
+		for (const filter of ['featured', ...areas]) {
 			await filterBy(page, filter);
 			const box = (await grid.boundingBox())!;
 			const cards = await page
@@ -156,22 +174,22 @@ test('repositórios abrem em nova aba, com rel seguro', async ({ page }) => {
 test('teclado: o anel de foco envolve o cartão', async ({ page }) => {
 	await page.locator('#projects .filter').last().focus();
 	await page.keyboard.press('Tab');
-	await expect(page.locator('#projects .card').first().locator('.more')).toBeFocused();
-	expect(await css(page.locator('#projects .card').first(), 'outline-style')).toBe('solid');
+	await expect(page.locator('#projects .card:visible').first().locator('.more')).toBeFocused();
+	expect(await css(page.locator('#projects .card:visible').first(), 'outline-style')).toBe('solid');
 });
 
 test('hover levanta o cartão; a animação da ilustração fica parada fora do hover', async ({ page }) => {
-	const card = page.locator('#projects .card').nth(1);
+	const card = page.locator('#projects .card:visible').nth(1);
 	await card.hover();
 	await expect.poll(() => css(card, 'transform')).not.toBe('none');
-	expect(await css(page.locator('#projects .card .flow').first(), 'opacity')).toBe('0');
+	expect(await css(page.locator('#projects .card:visible .flow').first(), 'opacity')).toBe('0');
 });
 
 for (const { path, locale } of pages) {
 	test(`${path}: etiquetas de tecnologia no idioma da página`, async ({ page }) => {
 		await page.goto(path);
 		for (const project of projects) {
-			const card = page.locator('#projects .card').filter({ has: page.getByRole('heading', { name: project.title[locale], exact: true }) });
+			const card = cardByTitle(page, project.title[locale]);
 			const tags = (await card.locator('.stack li').allTextContents()).map((s) => s.trim());
 			expect(tags, project.slug).toEqual(project.stack.map((value) => term(value, locale)));
 		}
@@ -193,7 +211,7 @@ for (const { path, locale } of pages) {
 	test(`${path}: estágio atual no cartão e no modal dos projetos em andamento`, async ({ page }) => {
 		await page.goto(path);
 		for (const project of projects) {
-			const card = page.locator('#projects .card').filter({ has: page.getByRole('heading', { name: project.title[locale], exact: true }) });
+			const card = cardByTitle(page, project.title[locale]);
 			if (!project.stage) {
 				await expect(card.locator('.stage'), project.slug).toHaveCount(0);
 				continue;

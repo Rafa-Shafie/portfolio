@@ -245,6 +245,7 @@ export const en: Dictionary = {
 		filterLabel: 'Filter projects by area',
 		categories: {
 			all: 'All',
+			featured: 'Featured',
 			ai: 'AI',
 			backend: 'Backend',
 			data: 'Data',

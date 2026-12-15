@@ -100,6 +100,33 @@ export async function stableBox(locator: Locator) {
 }
 
 /**
+ * Deixa à vista o cartão de um projeto. A página abre no filtro "Destaques"; os outros projetos
+ * ficam escondidos até a pessoa escolher a área deles.
+ */
+export async function showProject(page: Page, slug: string, category: string) {
+	const card = page.locator(`#projects .card:has(#project-${slug})`);
+	if (await card.isVisible()) return;
+	await page.locator(`[data-project-filters] [data-filter="${category}"]`).click();
+	await expect(card).toBeVisible();
+	// A troca de filtro roda numa View Transition de 250 ms, e durante ela a página não recebe cliques
+	await page.waitForFunction(() => {
+		try {
+			return !document.documentElement.matches(':active-view-transition');
+		} catch {
+			return true; // navegador sem esse seletor: vale a espera fixa abaixo
+		}
+	});
+	await page.waitForTimeout(350);
+}
+
+/**
+ * Cartão de projeto pelo título, mesmo escondido pelo filtro (getByRole ignora o que está escondido,
+ * e os testes de texto e de tecnologias precisam ler todos os cartões).
+ */
+export const cardByTitle = (page: Page, title: string) =>
+	page.locator('#projects .card').filter({ has: page.locator('.card-title', { hasText: new RegExp(`^\\s*${escape(title)}\\s*$`) }) });
+
+/**
  * Clique real do mouse num ponto do elemento (por padrão, o centro). Usado nos cartões com área de
  * clique esticada: quem recebe o clique é o botão, não o elemento clicado.
  */

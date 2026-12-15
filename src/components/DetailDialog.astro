@@ -300,6 +300,8 @@ const titleId = `${id}-title`;
 		history.replaceState(history.state, '', id ? `#${id}` : location.pathname + location.search);
 
 	const open = (dialog: HTMLDialogElement) => {
+		// Se o modal mora num cartão de projeto escondido pelo filtro, a seção de projetos mostra o cartão
+		dialog.dispatchEvent(new CustomEvent('reveal-card', { bubbles: true }));
 		dialog.showModal();
 		setHash(dialog.id);
 	};
