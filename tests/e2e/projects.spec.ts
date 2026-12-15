@@ -71,6 +71,10 @@ test('filtros: um por área, marcados com aria-pressed e com a contagem anunciad
 });
 
 test('cada cartão: um só botão, clicável por inteiro, e o foco volta ao fechar', async ({ page }) => {
+	// Sem rolagem suave: com o html em scroll-behavior: smooth, a rolagem que o foco devolvido ao fechar o
+	// modal dispara pode seguir andando (principalmente com a máquina ocupada) e levar o cartão embora
+	// no meio do clique. O teste é do clique, não da animação.
+	await page.emulateMedia({ reducedMotion: 'reduce' });
 	for (const project of projects.filter((p) => p.details && !p.details.draft)) {
 		await showProject(page, project.slug, project.category);
 		const card = cardByTitle(page, project.title.pt);

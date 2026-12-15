@@ -85,14 +85,18 @@ export const horizontalOverflow = (page: Page) =>
 
 /**
  * Caixa do elemento depois que ele para de se mexer: a seção que entra na tela anima por 600ms
- * (ver Section.astro), e uma leitura no meio do caminho erraria o ponto.
+ * (ver Section.astro), e uma leitura no meio do caminho erraria o ponto. O html tem
+ * scroll-behavior: smooth, e a rolagem suave pode demorar a começar (o foco devolvido ao fechar um
+ * modal rola a página): por isso são quatro leituras iguais seguidas, e não duas.
  */
 export async function stableBox(locator: Locator) {
 	let previous = '';
-	for (let i = 0; i < 40; i++) {
+	let equal = 0;
+	for (let i = 0; i < 60; i++) {
 		const box = await locator.boundingBox();
 		const key = JSON.stringify(box);
-		if (box && key === previous) return box;
+		equal = box && key === previous ? equal + 1 : 0;
+		if (equal >= 3) return box!;
 		previous = key;
 		await locator.page().waitForTimeout(50);
 	}
