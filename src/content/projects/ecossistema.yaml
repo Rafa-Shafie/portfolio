@@ -1,0 +1,64 @@
+# Ecossistema: hub operacional pessoal, em uso (v0.2). O repositório é PRIVADO porque contém dados
+# pessoais (rotina, planos, registros). Sem link por isso, e o card diz isso com todas as letras.
+title:
+  pt: "Ecossistema"
+  en: "Ecosystem"
+  es: "Ecosistema"
+description:
+  pt: "Sistema operacional pessoal multiagente: regras, rotinas e registros versionados em Git que vários assistentes de IA leem e escrevem do mesmo jeito."
+  en: "A personal multi-agent operating system: rules, routines and records versioned in Git that several AI assistants read and write the same way."
+  es: "Sistema operativo personal multiagente: reglas, rutinas y registros versionados en Git que varios asistentes de IA leen y escriben del mismo modo."
+category: ai
+kind: personal
+status: progress
+stage:
+  pt: "Em uso pessoal, versão 0.2 · repositório privado, porque contém dados pessoais meus"
+  en: "In personal use, version 0.2 · private repository, because it contains my personal data"
+  es: "En uso personal, versión 0.2 · repositorio privado, porque contiene datos personales míos"
+art: assistant
+order: 9
+featured: true
+stack:
+  - GitHub
+  - Markdown
+  - MCP
+  - { pt: "Agentes de IA", en: "AI agents", es: "Agentes de IA" }
+details:
+  intro:
+    pt: "O repositório é o ponto de coordenação entre vários assistentes de IA (padrão blackboard): regras, rotinas, planos e registros vivem em arquivos versionados, e qualquer assistente lê e escreve do mesmo jeito. Os projetos nos assistentes são só adaptadores; a fonte de verdade é o repositório. O repositório é privado porque guarda dados pessoais meus, como rotina, planos e registros. Este card descreve o desenho, não o conteúdo."
+    en: "The repository is the coordination point between several AI assistants (the blackboard pattern): rules, routines, plans and records live in versioned files, and any assistant reads and writes them the same way. The projects inside the assistants are just adapters; the source of truth is the repository. It is private because it holds my personal data, such as routine, plans and records. This card describes the design, not the content."
+    es: "El repositorio es el punto de coordinación entre varios asistentes de IA (patrón blackboard): reglas, rutinas, planes y registros viven en archivos versionados, y cualquier asistente los lee y escribe del mismo modo. Los proyectos dentro de los asistentes son solo adaptadores; la fuente de la verdad es el repositorio. Es privado porque guarda datos personales míos, como rutina, planes y registros. Este card describe el diseño, no el contenido."
+  sections:
+    - heading: { pt: "Decisões que defendo", en: "Decisions I stand behind", es: "Decisiones que defiendo" }
+      items:
+        pt:
+          - "Uma constituição versionada (AGENTS.md) define papéis, permissões e quem é dono de cada rotina e de cada tipo de registro."
+          - "Scripts determinísticos para o que é previsível e IA só para julgamento."
+          - "Execução reivindicada por criação exclusiva de arquivo, para duas rotinas não rodarem a mesma tarefa."
+          - "Ausência de dado é \"desconhecido\", nunca zero; estado desejado, implantado e validado são coisas separadas."
+          - "Nenhuma ação externa nem gasto sem autorização minha; mudanças nas regras passam por revisão."
+        en:
+          - "A versioned constitution (AGENTS.md) defines roles, permissions and who owns each routine and each type of record."
+          - "Deterministic scripts for what is predictable, and AI only for judgment."
+          - "Execution is claimed by exclusive file creation, so two routines never run the same task."
+          - "A missing value is \"unknown\", never zero; desired, deployed and validated state are kept apart."
+          - "No external action or spending without my authorization; changes to the rules go through review."
+        es:
+          - "Una constitución versionada (AGENTS.md) define roles, permisos y quién es dueño de cada rutina y de cada tipo de registro."
+          - "Scripts deterministas para lo previsible e IA solo para el juicio."
+          - "La ejecución se reclama creando un archivo de forma exclusiva, para que dos rutinas no corran la misma tarea."
+          - "La ausencia de dato es \"desconocido\", nunca cero; el estado deseado, el desplegado y el validado se mantienen separados."
+          - "Ninguna acción externa ni gasto sin mi autorización; los cambios en las reglas pasan por revisión."
+    - heading: { pt: "Onde está agora", en: "Where it stands", es: "Dónde está ahora" }
+      text:
+        pt: "Em uso, na versão 0.2 da constituição. Já há rotinas diárias e semanais configuradas e um coletor de progresso de estudos integrado; a execução automática de cada rotina ainda está sendo confirmada, e o que está só configurado não é tratado como validado. Conecta o Sabiá, o Segundo Cérebro e outros projetos, sempre por resumos autorizados e nunca por dados brutos."
+        en: "In use, on version 0.2 of the constitution. Daily and weekly routines are already configured and a study-progress collector is integrated; automatic execution of each routine is still being confirmed, and what is only configured is not treated as validated. It connects Sabiá, the Second Brain and other projects, always through authorized summaries and never through raw data."
+        es: "En uso, en la versión 0.2 de la constitución. Ya hay rutinas diarias y semanales configuradas y un colector de progreso de estudios integrado; la ejecución automática de cada rutina aún se está confirmando, y lo que solo está configurado no se trata como validado. Conecta Sabiá, el Segundo Cerebro y otros proyectos, siempre mediante resúmenes autorizados y nunca con datos en bruto."
+techDetails:
+  - label: { pt: "Coordenação", en: "Coordination", es: "Coordinación" }
+    items: ["GitHub", "Markdown", "MCP"]
+  - label: { pt: "Padrões", en: "Patterns", es: "Patrones" }
+    items:
+      - "Blackboard"
+      - { pt: "Rotinas agendadas", en: "Scheduled routines", es: "Rutinas programadas" }
+      - { pt: "Agentes com permissões mínimas", en: "Least-privilege agents", es: "Agentes con permisos mínimos" }

@@ -132,7 +132,7 @@ export const pt = {
 			'Sou estudante de Engenharia de Software na Estácio, com foco em desenvolvimento backend e IA aplicada.',
 			'Minha primeira experiência desenvolvendo software em equipe foi na Fluxo Consultoria, empresa júnior da UFRJ. Lá, também participei de um projeto de levantamento de requisitos e modelagem de dados.',
 			'Na primeira passagem pelo BTG Pactual, participei do Manhattan Real Estate, trabalhando no tratamento de dados e na construção de um dashboard para análise de imóveis. Na segunda, desenvolvi do zero o Atlas, um assistente de IA para o onboarding bancário que entrou em produção e passou a ser usado pela equipe.',
-			'Busco uma oportunidade de estágio em desenvolvimento backend ou IA e estou aberto a projetos freelance.',
+			'Em janeiro de 2027 começo um estágio no BTG Pactual, na área de IT Onboarding, e sigo aberto a projetos freelance.',
 		],
 		contributionsTitle: 'O que levo para uma equipe',
 		contributions: [
@@ -168,7 +168,7 @@ export const pt = {
 		intro: 'Minha formação, os cursos que concluí e o que estou estudando agora.',
 		nowTag: 'Em evolução',
 		now: [
-			{ title: 'Backend com Java', text: 'Java, orientação a objetos e Spring Boot no bootcamp DIO · Itaú e na carreira de back-end da Alura.' },
+			{ title: 'Backend com Java', text: 'Java, orientação a objetos e Spring Boot no bootcamp DIO · Itaú.' },
 			{ title: 'Engenharia de IA', text: 'Carreira de Especialista em IA na Alura, começando pela base de Python aplicado à IA, rumo a agentes, RAG e operação de LLMs.' },
 			{ title: 'Inglês', text: 'Estudo contínuo no Kumon, com foco em leitura, gramática e ampliação de vocabulário.' },
 		],

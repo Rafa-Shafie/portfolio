@@ -1,0 +1,68 @@
+# Segundo Cérebro: base de conhecimento pessoal. O vault (dados) é privado e nunca será publicado;
+# o código vive num repositório separado, hoje só no notebook, sem remoto. Sem link por isso.
+# Privacidade: nenhum conteúdo do vault, nenhuma nota, nenhum dado pessoal.
+title:
+  pt: "Segundo Cérebro"
+  en: "Second Brain"
+  es: "Segundo Cerebro"
+description:
+  pt: "Base de conhecimento pessoal em Markdown e Git, com esquema validado em CI e um servidor MCP para que assistentes de IA leiam e atualizem o mesmo contexto."
+  en: "A personal knowledge base in Markdown and Git, with a schema validated in CI and an MCP server so AI assistants read and update the same context."
+  es: "Base de conocimiento personal en Markdown y Git, con esquema validado en CI y un servidor MCP para que los asistentes de IA lean y actualicen el mismo contexto."
+category: ai
+alsoIn: [data]
+kind: personal
+status: progress
+stage:
+  pt: "Vault em uso · esquema e CI em construção · dados privados, sem repositório público ainda"
+  en: "Vault in use · schema and CI in progress · private data, no public repository yet"
+  es: "Vault en uso · esquema y CI en construcción · datos privados, aún sin repositorio público"
+art: assistant
+order: 8
+featured: true
+stack:
+  - TypeScript
+  - Cloudflare Workers
+  - MCP
+  - Markdown
+  - Git
+details:
+  intro:
+    pt: "Um hub de contexto pessoal: um vault de notas em Markdown, com metadados em YAML, versionado em Git, que serve de fonte única para ChatGPT, Claude e outros projetos meus. O vault guarda fato estável (cursos, disciplinas, projetos, planos), não opinião nem diário. É também um projeto de aprendizado: embeddings, MCP, serverless, escrita concorrente e agentes com privilégio mínimo."
+    en: "A personal context hub: a vault of Markdown notes, with YAML metadata, versioned in Git, serving as the single source for ChatGPT, Claude and my other projects. The vault holds stable facts (courses, subjects, projects, plans), not opinions or a diary. It is also a learning project: embeddings, MCP, serverless, concurrent writes and least-privilege agents."
+    es: "Un hub de contexto personal: un vault de notas en Markdown, con metadatos en YAML, versionado en Git, que sirve de fuente única para ChatGPT, Claude y otros proyectos míos. El vault guarda hechos estables (cursos, materias, proyectos, planes), no opiniones ni diario. También es un proyecto de aprendizaje: embeddings, MCP, serverless, escritura concurrente y agentes con privilegio mínimo."
+  sections:
+    - heading: { pt: "Decisões que defendo", en: "Decisions I stand behind", es: "Decisiones que defiendo" }
+      items:
+        pt:
+          - "Git e Markdown como fonte única; índice e vetores são derivados e descartáveis, reconstruídos a cada push."
+          - "Dado sensível barrado por código: CPF e cartão são recusados por filtro determinístico (dígito verificador e Luhn) no CI, no hook de pré-commit e no pipeline."
+          - "Agentes só fazem escrita estruturada (campos permitidos, controle otimista por hash); nada exclui notas."
+          - "Código e dados em repositórios separados, com o vault preso a uma tag fixa do esquema."
+          - "Custo recorrente zero, nos planos gratuitos da Cloudflare."
+        en:
+          - "Git and Markdown as the single source; the index and vectors are derived and disposable, rebuilt on every push."
+          - "Sensitive data blocked by code: ID numbers and card numbers are rejected by a deterministic filter (check digit and Luhn) in CI, in the pre-commit hook and in the pipeline."
+          - "Agents only do structured writes (allowed fields, optimistic concurrency by hash); nothing deletes notes."
+          - "Code and data in separate repositories, with the vault pinned to a fixed schema tag."
+          - "Zero recurring cost, on Cloudflare's free tiers."
+        es:
+          - "Git y Markdown como fuente única; el índice y los vectores son derivados y descartables, reconstruidos en cada push."
+          - "Datos sensibles bloqueados por código: los números de documento y de tarjeta se rechazan con un filtro determinista (dígito verificador y Luhn) en el CI, en el hook de pre-commit y en el pipeline."
+          - "Los agentes solo hacen escritura estructurada (campos permitidos, control optimista por hash); nada borra notas."
+          - "Código y datos en repositorios separados, con el vault fijado a una etiqueta del esquema."
+          - "Costo recurrente cero, en los planes gratuitos de Cloudflare."
+    - heading: { pt: "Onde está agora", en: "Where it stands", es: "Dónde está ahora" }
+      text:
+        pt: "O vault está em uso desde novembro de 2026. O sistema em volta dele está em construção, em fases: esquema e validação em CI primeiro, depois avaliação de busca, um MCP de leitura, busca híbrida e triagem automática. O vault é privado e não será publicado. O código fica num repositório separado, hoje só no meu notebook; a intenção é publicá-lo, com um vault sintético, no fim do projeto."
+        en: "The vault has been in use since November 2026. The system around it is being built in phases: schema and CI validation first, then search evaluation, a read-only MCP, hybrid search and automatic triage. The vault is private and will not be published. The code lives in a separate repository, today only on my laptop; the plan is to publish it, with a synthetic vault, at the end of the project."
+        es: "El vault está en uso desde noviembre de 2026. El sistema que lo rodea se construye por fases: primero esquema y validación en CI, luego evaluación de búsqueda, un MCP de lectura, búsqueda híbrida y triaje automático. El vault es privado y no se publicará. El código está en un repositorio aparte, hoy solo en mi portátil; la idea es publicarlo, con un vault sintético, al final del proyecto."
+techDetails:
+  - label: { pt: "Dados", en: "Data", es: "Datos" }
+    items: ["Markdown", "YAML", "Git", "JSON Schema"]
+  - label: { pt: "Código", en: "Code", es: "Código" }
+    items: ["TypeScript", "Node.js", "Vitest"]
+  - label: { pt: "Plataforma", en: "Platform", es: "Plataforma" }
+    items: ["Cloudflare Workers", "MCP"]
+  - label: { pt: "Planejado", en: "Planned", es: "Planificado" }
+    items: ["Embeddings", "Cloudflare Vectorize", "GitHub Actions"]

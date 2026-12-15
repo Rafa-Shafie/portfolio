@@ -124,7 +124,7 @@ export const en: Dictionary = {
 			"I'm a Software Engineering student at Estácio, focused on backend development and applied AI.",
 			"My first experience developing software as part of a team was at Fluxo Consultoria, UFRJ's junior enterprise. There, I also took part in a requirements gathering and data modeling project.",
 			'During my first internship at BTG Pactual, I worked on Manhattan Real Estate, handling data processing and building a dashboard for real estate analysis. In the second, I built Atlas from scratch: an AI assistant for banking onboarding that went into production and is now used by the team.',
-			"I'm looking for an internship in backend development or AI, and I'm open to freelance projects.",
+			"In January 2027 I start an internship at BTG Pactual, in the IT Onboarding area, and I remain open to freelance projects.",
 		],
 		contributionsTitle: 'What I bring to a team',
 		contributions: [
@@ -160,7 +160,7 @@ export const en: Dictionary = {
 		intro: 'My education, the courses I have completed and what I am studying now.',
 		nowTag: 'Growing',
 		now: [
-			{ title: 'Backend with Java', text: 'Java, object-oriented programming and Spring Boot in the DIO · Itaú bootcamp and the Alura back-end career track.' },
+			{ title: 'Backend with Java', text: 'Java, object-oriented programming and Spring Boot in the DIO · Itaú bootcamp.' },
 			{ title: 'AI engineering', text: 'The AI Specialist career track at Alura, starting with Python applied to AI and moving on to agents, RAG and LLM operations.' },
 			{ title: 'English', text: 'Ongoing study at Kumon, focused on reading, grammar and building vocabulary.' },
 		],
