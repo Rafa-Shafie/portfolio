@@ -1,6 +1,6 @@
 # Saúde: pipeline de dados de saúde de uso pessoal. Código em repositório Git local, sem URL pública.
-# Status honesto (arquivo do ecossistema, 15/12/2026): só o MVP de passos está implantado (D1);
-# Medallion completa, dashboard, API de consulta e novas métricas são PLANEJADOS, não entregues.
+# Status honesto (handoff do projeto, 23/12/2026): passos, API de leitura e aviso diário implantados;
+# Medallion completa, dashboard, reconciliação automática e novas métricas são PLANEJADOS.
 # Privacidade: nenhum dado de saúde real, nenhum endpoint, token ou log; só descrição de desenho.
 title:
   pt: "Saúde"
@@ -15,9 +15,9 @@ alsoIn: [backend]
 kind: personal
 status: progress
 stage:
-  pt: "MVP de passos em uso pessoal · demais métricas, API e dashboard planejados · repositório privado"
-  en: "Steps MVP in personal use · other metrics, API and dashboard planned · private repository"
-  es: "MVP de pasos en uso personal · demás métricas, API y dashboard planificados · repositorio privado"
+  pt: "Passos em produção, com leitura autenticada e aviso de falta de dado · demais métricas e dashboard planejados · repositório privado"
+  en: "Steps in production, with authenticated reads and a missing-data alert · other metrics and dashboard planned · private repository"
+  es: "Pasos en producción, con lectura autenticada y aviso de datos faltantes · demás métricas y dashboard planificados · repositorio privado"
 art: pulse
 order: 10
 featured: true
@@ -47,18 +47,30 @@ details:
           - "Validação de datas, unidades e fuso (America/Sao_Paulo); dado ausente é \"desconhecido\", nunca zero."
           - "Reconciliação manual com datas dinâmicas, validada no celular e no banco, sem duplicações."
           - "Migração do KV do piloto para o D1 relacional."
+          - "API de leitura autenticada, com credencial separada da ingestão e menor privilégio."
+          - "Aviso diário: um agendamento no Worker confere se o dado de ontem chegou completo, e um monitor externo manda e-mail se faltar ou se a própria conferência parar."
+          - "Resumo dos últimos 7 dias, gerado sob demanda, com a cobertura explícita e sem recomendações."
+          - "Verificação só de leitura, agendada no computador: confirma que pedidos sem credencial são recusados."
         en:
           - "Steps ingestion: Apple Health, Pulse Commit, a token-authenticated HTTPS webhook, a Cloudflare Worker and storage in D1."
           - "Idempotent resends: the day's consolidated total is replaced (upsert), never summed, with a deterministic key per day."
           - "Validation of dates, units and time zone (America/Sao_Paulo); a missing value is \"unknown\", never zero."
           - "Manual reconciliation with dynamic dates, validated on the phone and in the database, with no duplicates."
           - "Migration from the pilot's KV store to relational D1."
+          - "An authenticated read API, with a credential separate from ingestion and least privilege."
+          - "Daily alert: a scheduled Worker checks that yesterday's data arrived complete, and an external monitor sends an email if it is missing or if the check itself stops."
+          - "A summary of the last 7 days, generated on demand, with explicit coverage and no recommendations."
+          - "A read-only check scheduled on my computer: it confirms that requests without credentials are refused."
         es:
           - "Ingesta de pasos: Apple Health, Pulse Commit, un webhook HTTPS autenticado por token, un Worker de Cloudflare y almacenamiento en D1."
           - "Reenvío idempotente: el total consolidado del día se reemplaza (upsert), nunca se suma, con clave determinista por día."
           - "Validación de fechas, unidades y zona horaria (America/Sao_Paulo); un dato ausente es \"desconocido\", nunca cero."
           - "Conciliación manual con fechas dinámicas, validada en el celular y en la base de datos, sin duplicados."
           - "Migración del KV del piloto al D1 relacional."
+          - "API de lectura autenticada, con credencial separada de la ingesta y mínimo privilegio."
+          - "Aviso diario: una tarea programada en el Worker comprueba que el dato de ayer llegó completo, y un monitor externo envía un correo si falta o si la propia comprobación se detiene."
+          - "Resumen de los últimos 7 días, generado a pedido, con la cobertura explícita y sin recomendaciones."
+          - "Verificación de solo lectura, programada en mi computadora: confirma que las peticiones sin credencial se rechazan."
     - heading: { pt: "Decisões que defendo", en: "Decisions I stand behind", es: "Decisiones que defiendo" }
       items:
         pt:
@@ -84,28 +96,25 @@ details:
         pt:
           - "Reconciliação e backfill automáticos, com detecção de lacunas, sincronização tardia e retentativas."
           - "Arquitetura medalhão lógica (bronze, prata e ouro) sobre um modelo canônico versionado, com proveniência e migração gradual com rollback."
-          - "API de leitura autenticada, com credencial separada da ingestão e menor privilégio."
-          - "Novas métricas, uma por vez, e um dashboard descritivo com resumo semanal."
+          - "Novas métricas, uma por vez, e um dashboard descritivo."
         en:
           - "Automatic reconciliation and backfill, with gap detection, late sync and retries."
           - "A logical medallion architecture (bronze, silver and gold) over a versioned canonical model, with provenance and gradual migration with rollback."
-          - "An authenticated read API, with a credential separate from ingestion and least privilege."
-          - "New metrics, one at a time, and a descriptive dashboard with a weekly summary."
+          - "New metrics, one at a time, and a descriptive dashboard."
         es:
           - "Conciliación y backfill automáticos, con detección de huecos, sincronización tardía y reintentos."
           - "Arquitectura medallón lógica (bronce, plata y oro) sobre un modelo canónico versionado, con procedencia y migración gradual con rollback."
-          - "API de lectura autenticada, con credencial separada de la ingesta y mínimo privilegio."
-          - "Nuevas métricas, una por vez, y un dashboard descriptivo con resumen semanal."
+          - "Nuevas métricas, una por vez, y un dashboard descriptivo."
 techDetails:
   - label: { pt: "Ingestão", en: "Ingestion", es: "Ingesta" }
     items: ["Apple Health", "Pulse Commit", "Webhooks"]
   - label: { pt: "Backend", en: "Backend", es: "Backend" }
-    items: ["JavaScript", "Cloudflare Workers"]
+    items: ["JavaScript", "Cloudflare Workers", "Cron Triggers"]
   - label: { pt: "Dados", en: "Data", es: "Datos" }
     items: ["Cloudflare D1", "SQL", "SQLite"]
   - label: { pt: "Qualidade", en: "Quality", es: "Calidad" }
-    items: ["Node.js test runner"]
+    items: ["Node.js test runner", "GitHub Actions", "Healthchecks.io"]
   - label: { pt: "Planejado", en: "Planned", es: "Planificado" }
     items:
       - { pt: "Arquitetura medalhão", en: "Medallion architecture", es: "Arquitectura medallón" }
-      - { pt: "API de leitura", en: "Read API", es: "API de lectura" }
+      - { pt: "Dashboard", en: "Dashboard", es: "Dashboard" }
