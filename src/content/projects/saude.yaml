@@ -68,6 +68,7 @@ details:
           - "Reenvío idempotente: el total consolidado del día se reemplaza (upsert), nunca se suma, con clave determinista por día."
           - "Validación de fechas, unidades y zona horaria (America/Sao_Paulo); un dato ausente es \"desconocido\", nunca cero."
           - "Conciliación manual con fechas dinámicas, validada en el celular y en la base de datos, sin duplicados."
+          - "Conciliación diaria programada en el iPhone para los dos días anteriores; solo corre con el celular desbloqueado."
           - "Migración del KV del piloto al D1 relacional."
           - "API de lectura autenticada, con credencial separada de la ingesta y mínimo privilegio."
           - "Aviso diario: una tarea programada en el Worker comprueba que el dato de ayer llegó completo, y un monitor externo envía un correo si falta o si la propia comprobación se detiene."
@@ -96,15 +97,15 @@ details:
     - heading: { pt: "Planejado (ainda não entregue)", en: "Planned (not delivered yet)", es: "Planificado (aún no entregado)" }
       items:
         pt:
-          - "Reconciliação e backfill automáticos, com detecção de lacunas, sincronização tardia e retentativas."
+          - "Detecção automática de lacunas e retentativa na reconciliação, inclusive com sincronização tardia."
           - "Arquitetura medalhão lógica (bronze, prata e ouro) sobre um modelo canônico versionado, com proveniência e migração gradual com rollback."
           - "Novas métricas, uma por vez, e um dashboard descritivo."
         en:
-          - "Automatic reconciliation and backfill, with gap detection, late sync and retries."
+          - "Automatic gap detection and retries in reconciliation, including late sync."
           - "A logical medallion architecture (bronze, silver and gold) over a versioned canonical model, with provenance and gradual migration with rollback."
           - "New metrics, one at a time, and a descriptive dashboard."
         es:
-          - "Conciliación y backfill automáticos, con detección de huecos, sincronización tardía y reintentos."
+          - "Detección automática de huecos y reintentos en la conciliación, incluida la sincronización tardía."
           - "Arquitectura medallón lógica (bronce, plata y oro) sobre un modelo canónico versionado, con procedencia y migración gradual con rollback."
           - "Nuevas métricas, una por vez, y un dashboard descriptivo."
 techDetails:

@@ -66,7 +66,7 @@ export const pt = {
 			areas: ['Estoque', 'Produção', 'Vendas', 'Faturamento', 'Pessoas', 'Finanças'],
 		},
 		saude: {
-			caption: 'do celular ao banco, na ingestão de passos',
+			caption: 'do celular à leitura, hoje com os passos',
 			steps: [
 				{ title: 'Apple Health', text: 'métricas autorizadas, hoje os passos' },
 				{ title: 'Pulse Commit', text: 'automação no celular envia o total do dia' },
@@ -77,7 +77,7 @@ export const pt = {
 				{ title: 'Aviso', text: 'conferência diária; e-mail se faltar o dado de ontem' },
 				{ title: 'Dashboard', text: 'painel descritivo', tag: 'planejado' },
 			],
-			note: 'Reconciliação automática, arquitetura medalhão lógica e novas métricas também estão planejadas. O que está no diagrama sem a etiqueta já roda.',
+			note: 'Detecção automática de lacunas, arquitetura medalhão lógica e novas métricas também estão planejadas. O que está no diagrama sem a etiqueta já roda.',
 		},
 		vault: {
 			caption: 'das notas ao cofre versionado',

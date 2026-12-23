@@ -60,7 +60,7 @@ export const en: Dictionary = {
 			areas: ['Inventory', 'Production', 'Sales', 'Billing', 'People', 'Finance'],
 		},
 		saude: {
-			caption: 'from the phone to the database, in steps ingestion',
+			caption: 'from the phone to reading, currently with steps',
 			steps: [
 				{ title: 'Apple Health', text: 'authorized metrics, steps for now' },
 				{ title: 'Pulse Commit', text: 'a phone automation sends the day\'s total' },
@@ -71,7 +71,7 @@ export const en: Dictionary = {
 				{ title: 'Alert', text: 'daily check; an email if yesterday\'s data is missing' },
 				{ title: 'Dashboard', text: 'descriptive panel', tag: 'planned' },
 			],
-			note: 'Automatic reconciliation, a logical medallion architecture and new metrics are also planned. Anything in the diagram without the tag already runs.',
+			note: 'Automatic gap detection, a logical medallion architecture and new metrics are also planned. Anything in the diagram without the tag already runs.',
 		},
 		vault: {
 			caption: 'from notes to a versioned vault',
