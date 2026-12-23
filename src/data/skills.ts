@@ -97,7 +97,8 @@ export const skillGroups: SkillGroup[] = [
 	{
 		id: 'data',
 		sets: [
-			{ id: 'databases', items: s('PostgreSQL', 'MySQL', 'Amazon DynamoDB', 'Neo4j', 'Cloudflare D1') },
+			// Neo4j está em aprendizado: no Sabiá ele é planejado, ainda não implementado
+			{ id: 'databases', items: [...s('PostgreSQL', 'MySQL', 'Amazon DynamoDB'), { name: 'Neo4j', learning: true }, ...s('Cloudflare D1')] },
 			{ id: 'processing', items: s('Pandas', 'NumPy', 'Apache Spark', 'Databricks') },
 			{ id: 'analysis', items: s('Power BI', 'Excel') },
 		],
