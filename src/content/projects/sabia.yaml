@@ -1,23 +1,26 @@
 # Sabiá: plataforma de estudos pessoal, usuário único, em uso. Construída com o Claude Code sob
 # orientação do Rafael (ele aprova planos e ADRs). Repositório público (README, ADRs e dados
 # sintéticos); os dados reais de estudo ficam só na instância pessoal.
+# Neo4j é PLANEJADO (ainda não há consumidor do outbox para o grafo): não pôr nas etiquetas
+# do cartão nem descrever no presente antes de existir. O mesmo vale para plano da semana e
+# previsão de nota.
 # Privacidade: nada de nota, conceito ou histórico de estudo reais.
 title:
   pt: "Sabiá"
   en: "Sabiá"
   es: "Sabiá"
 description:
-  pt: "Plataforma de estudos baseada em recuperação de memória: mede o que sei como um grafo de conceitos e organiza a revisão espaçada, pelo celular e por assistentes de IA."
-  en: "A study platform built on memory retrieval: it measures what I know as a graph of concepts and schedules spaced review, from my phone and through AI assistants."
-  es: "Plataforma de estudio basada en la recuperación de memoria: mide lo que sé como un grafo de conceptos y organiza la revisión espaciada, desde el celular y mediante asistentes de IA."
+  pt: "Plataforma de estudos baseada em recuperação de memória: liga o que estudo em conceitos com pré-requisitos e organiza a revisão espaçada, pelo celular e por assistentes de IA."
+  en: "A study platform built on memory retrieval: it links what I study into concepts with prerequisites and schedules spaced review, from my phone and through AI assistants."
+  es: "Plataforma de estudio basada en la recuperación de memoria: enlaza lo que estudio en conceptos con prerrequisitos y organiza el repaso espaciado, desde el celular y mediante asistentes de IA."
 category: ai
 alsoIn: [backend]
 kind: personal
 status: progress
 stage:
-  pt: "Em uso pessoal · fase de revisão fechando"
-  en: "In personal use · review phase wrapping up"
-  es: "En uso personal · fase de revisión cerrándose"
+  pt: "Em uso pessoal · revisão, caderno de erros e pré-requisitos no ar"
+  en: "In personal use · review, error log and prerequisites live"
+  es: "En uso personal · repaso, cuaderno de errores y prerrequisitos en línea"
 art: graph
 order: 7
 repo: https://github.com/Rafa-Shafie/plataforma-estudos
@@ -26,8 +29,8 @@ stack:
   - Python
   - FastAPI
   - PostgreSQL
-  - Neo4j
   - React
+  - MCP
 details:
   intro:
     pt: "Uma ferramenta pessoal de estudo, de usuário único, que trata o conhecimento como um grafo de conceitos finos e usa prática de recuperação e revisão espaçada (FSRS) para fixá-lo, sem exigir que eu conheça as técnicas. Duas portas dão acesso aos mesmos casos de uso: uma PWA, para a revisão do dia no celular, e um servidor MCP, para despejar o que estudei numa conversa com ChatGPT ou Claude."
@@ -37,33 +40,36 @@ details:
     - heading: { pt: "Decisões que defendo", en: "Decisions I stand behind", es: "Decisiones que defiendo" }
       items:
         pt:
-          - "Métrica, plano da semana e previsão de nota são calculados por código, nunca por IA; a IA só propõe, e tudo o que ela cria nasce como proposta que só eu aprovo, na PWA."
+          - "Métricas são calculadas por código, nunca por IA; a mesma regra vale para o plano da semana e a previsão de nota, ainda não construídos."
+          - "A IA propõe cards e nunca aprova: ou eu aprovo, ou, se eu ligar a aprovação automática, entra o que passar nas conferências da plataforma."
           - "Monólito modular com núcleo hexagonal, e as camadas verificadas no CI; PWA e MCP chamam os mesmos casos de uso."
-          - "PostgreSQL como fonte da verdade e Neo4j só como projeção reconstruível, alimentada por outbox."
-          - "O MCP nunca aprova nada: só consulta e propõe; o login dele só abre o MCP."
-          - "Cada decisão tem um ADR (39 aceitos até 07/12/2026)."
+          - "PostgreSQL como fonte da verdade; o Neo4j, planejado, entrará só como projeção reconstruível, alimentada por outbox."
+          - "O assistente, pelo MCP, consulta, propõe e acrescenta, mas não aprova, não edita e não apaga; o login dele só abre o MCP."
+          - "Cada decisão tem um ADR (62 aceitos até 23/12/2026)."
         en:
-          - "Metrics, the weekly plan and grade prediction are computed by code, never by AI; AI only proposes, and everything it creates starts as a proposal that only I approve, in the PWA."
+          - "Metrics are computed by code, never by AI; the same rule covers the weekly plan and grade prediction, not built yet."
+          - "AI proposes cards and never approves them: either I approve them or, if I turn automatic approval on, whatever passes the platform's checks goes in."
           - "A modular monolith with a hexagonal core, with layers enforced in CI; the PWA and the MCP call the same use cases."
-          - "PostgreSQL as the source of truth and Neo4j only as a rebuildable projection, fed through an outbox."
-          - "The MCP never approves anything: it only reads and proposes; its login opens the MCP and nothing else."
-          - "Every decision has an ADR (39 accepted as of 12/07/2026)."
+          - "PostgreSQL as the source of truth; Neo4j, planned, will come in only as a rebuildable projection, fed through an outbox."
+          - "Through the MCP, the assistant reads, proposes and adds, but does not approve, edit or delete; its login opens the MCP and nothing else."
+          - "Every decision has an ADR (62 accepted as of 12/23/2026)."
         es:
-          - "La métrica, el plan de la semana y la predicción de nota los calcula el código, nunca la IA; la IA solo propone, y todo lo que crea nace como propuesta que solo yo apruebo, en la PWA."
+          - "Las métricas las calcula el código, nunca la IA; la misma regla vale para el plan de la semana y la predicción de nota, todavía sin construir."
+          - "La IA propone tarjetas y nunca las aprueba: o las apruebo yo o, si activo la aprobación automática, entra lo que pase las comprobaciones de la plataforma."
           - "Monolito modular con núcleo hexagonal y capas verificadas en el CI; la PWA y el MCP llaman a los mismos casos de uso."
-          - "PostgreSQL como fuente de la verdad y Neo4j solo como proyección reconstruible, alimentada por outbox."
-          - "El MCP nunca aprueba nada: solo consulta y propone; su login solo abre el MCP."
-          - "Cada decisión tiene un ADR (39 aceptados al 07/12/2026)."
+          - "PostgreSQL como fuente de la verdad; Neo4j, planificado, entrará solo como proyección reconstruible, alimentada por outbox."
+          - "Por el MCP, el asistente consulta, propone y añade, pero no aprueba, edita ni borra; su login solo abre el MCP."
+          - "Cada decisión tiene un ADR (62 aceptados al 23/12/2026)."
     - heading: { pt: "Onde está agora", en: "Where it stands", es: "Dónde está ahora" }
       text:
-        pt: "Em uso. O MCP já conectou ao ChatGPT e ao Claude, inclusive no iPhone, e a PWA foi instalada atrás de autenticação. Estou fechando a primeira fase (revisão), cujo critério de pronto é despejar o estudo por um assistente, ver virar proposta e revisar no celular por uma semana. Depois vêm evidência e erros, currículo e domínio. O projeto foi construído com o Claude Code: eu oriento, aprovo planos e ADRs e uso o resultado. O repositório hoje é privado; a ideia é abri-lo, com README, ADRs e dados sintéticos."
-        en: "In use. The MCP has already connected to ChatGPT and Claude, on iPhone too, and the PWA was installed behind authentication. I am wrapping up the first phase (review), whose acceptance criterion is dumping my study through an assistant, seeing it turn into a proposal and reviewing it on my phone for a week. Evidence and errors, curriculum and domain come next. The project is built with Claude Code: I steer it, approve plans and ADRs, and use the result. The repository is private today; the plan is to open it, with a README, ADRs and synthetic data."
-        es: "En uso. El MCP ya se conectó a ChatGPT y a Claude, también en iPhone, y la PWA se instaló detrás de autenticación. Estoy cerrando la primera fase (revisión), cuyo criterio de terminado es volcar el estudio por un asistente, verlo convertirse en propuesta y revisarlo en el celular durante una semana. Después vienen evidencia y errores, currículo y dominio. El proyecto se construye con Claude Code: yo oriento, apruebo planes y ADRs y uso el resultado. El repositorio hoy es privado; la idea es abrirlo, con README, ADRs y datos sintéticos."
+        pt: "Em uso. Já estão no ar a revisão espaçada no celular, com lembrete diário, o diário de dúvidas, o caderno de erros, o cadastro de cursos e, no grafo de conceitos, pré-requisitos, nível de evidência e aquecimento antes da revisão. As primeiras fases ainda pedem semanas de uso para fechar. Planejados: estimativa de domínio, o mapa do grafo com Neo4j, tutor, provas e relatórios. O projeto é construído com o Claude Code: eu oriento, aprovo planos e ADRs e uso o resultado. O repositório é público, com README e ADRs; os dados reais de estudo ficam só na minha instância."
+        en: "In use. Already live: spaced review on the phone with a daily reminder, a log of open questions, an error log, a course catalog and, on the concept graph, prerequisites, evidence levels and a warm-up before review. The first phases still need weeks of use to be closed. Planned: mastery estimation, the graph map with Neo4j, a tutor, exams and reports. The project is built with Claude Code: I steer it, approve plans and ADRs, and use the result. The repository is public, with a README and ADRs; the real study data stays in my own instance."
+        es: "En uso. Ya están en línea el repaso espaciado en el celular, con recordatorio diario, el diario de dudas, el cuaderno de errores, el registro de cursos y, en el grafo de conceptos, prerrequisitos, nivel de evidencia y calentamiento antes del repaso. Las primeras fases todavía piden semanas de uso para cerrarse. Planificados: estimación de dominio, el mapa del grafo con Neo4j, tutor, exámenes e informes. El proyecto se construye con Claude Code: yo oriento, apruebo planes y ADRs y uso el resultado. El repositorio es público, con README y ADRs; los datos reales de estudio quedan solo en mi instancia."
 techDetails:
   - label: { pt: "Back-end", en: "Backend", es: "Backend" }
     items: ["Python", "FastAPI"]
   - label: { pt: "Dados", en: "Data", es: "Datos" }
-    items: ["PostgreSQL", "Neo4j"]
+    items: ["PostgreSQL", { pt: "Neo4j (planejado)", en: "Neo4j (planned)", es: "Neo4j (planificado)" }]
   - label: { pt: "Interfaces", en: "Interfaces", es: "Interfaces" }
     items: ["React", "PWA", "MCP"]
   - label: { pt: "Aprendizado", en: "Learning", es: "Aprendizaje" }
