@@ -36,9 +36,9 @@ details:
     - heading: { pt: "Arquitetura", en: "Architecture", es: "Arquitectura" }
       diagram: saude-pipeline
       text:
-        pt: "O repositório é privado; este desenho mostra o caminho de um dado de passos, do celular ao banco."
-        en: "The repository is private; this drawing shows the path of a steps data point, from the phone to the database."
-        es: "El repositorio es privado; este dibujo muestra el camino de un dato de pasos, del celular a la base de datos."
+        pt: "O repositório é privado; este desenho mostra o caminho de um dado de passos, do celular até a leitura e o aviso."
+        en: "The repository is private; this drawing shows the path of a steps data point, from the phone to reading and alerting."
+        es: "El repositorio es privado; este dibujo muestra el camino de un dato de pasos, del celular a la lectura y el aviso."
     - heading: { pt: "O que já funciona", en: "What already works", es: "Lo que ya funciona" }
       items:
         pt:
@@ -46,6 +46,7 @@ details:
           - "Reenvio idempotente: o total consolidado do dia é substituído (upsert), nunca somado, com chave determinística por dia."
           - "Validação de datas, unidades e fuso (America/Sao_Paulo); dado ausente é \"desconhecido\", nunca zero."
           - "Reconciliação manual com datas dinâmicas, validada no celular e no banco, sem duplicações."
+          - "Reconciliação diária programada no iPhone para os dois dias anteriores; só roda com o celular desbloqueado."
           - "Migração do KV do piloto para o D1 relacional."
           - "API de leitura autenticada, com credencial separada da ingestão e menor privilégio."
           - "Aviso diário: um agendamento no Worker confere se o dado de ontem chegou completo, e um monitor externo manda e-mail se faltar ou se a própria conferência parar."
@@ -56,6 +57,7 @@ details:
           - "Idempotent resends: the day's consolidated total is replaced (upsert), never summed, with a deterministic key per day."
           - "Validation of dates, units and time zone (America/Sao_Paulo); a missing value is \"unknown\", never zero."
           - "Manual reconciliation with dynamic dates, validated on the phone and in the database, with no duplicates."
+          - "A daily reconciliation scheduled on the iPhone for the two previous days; it only runs while the phone is unlocked."
           - "Migration from the pilot's KV store to relational D1."
           - "An authenticated read API, with a credential separate from ingestion and least privilege."
           - "Daily alert: a scheduled Worker checks that yesterday's data arrived complete, and an external monitor sends an email if it is missing or if the check itself stops."
