@@ -60,16 +60,18 @@ export const es: Dictionary = {
 			areas: ['Inventario', 'Producción', 'Ventas', 'Facturación', 'Personas', 'Finanzas'],
 		},
 		saude: {
-			caption: 'del celular a la base de datos, en la ingesta de pasos',
+			caption: 'del celular a la lectura, hoy con los pasos',
 			steps: [
 				{ title: 'Apple Health', text: 'métricas autorizadas, por ahora los pasos' },
 				{ title: 'Pulse Commit', text: 'una automatización en el celular envía el total del día' },
 				{ title: 'Webhook', text: 'HTTPS autenticado por token, en un Worker de Cloudflare' },
 				{ title: 'Validación', text: 'fechas, unidades y zona horaria; un dato ausente es desconocido, nunca cero' },
 				{ title: 'D1', text: 'escritura idempotente: el total del día se reemplaza, no se suma' },
-				{ title: 'Lectura y dashboard', text: 'API autenticada y panel semanal', tag: 'planificado' },
+				{ title: 'Lectura', text: 'API autenticada y resumen de los últimos 7 días' },
+				{ title: 'Aviso', text: 'comprobación diaria; un correo si falta el dato de ayer' },
+				{ title: 'Dashboard', text: 'panel descriptivo', tag: 'planificado' },
 			],
-			note: 'La conciliación automática, la arquitectura medallón lógica y nuevas métricas también están planificadas. Lo que está en el diagrama sin la etiqueta ya funciona.',
+			note: 'La detección automática de huecos, la arquitectura medallón lógica y nuevas métricas también están planificadas. Lo que está en el diagrama sin la etiqueta ya funciona.',
 		},
 		vault: {
 			caption: 'de las notas a la bóveda versionada',

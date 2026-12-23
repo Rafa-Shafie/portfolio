@@ -66,16 +66,18 @@ export const pt = {
 			areas: ['Estoque', 'Produção', 'Vendas', 'Faturamento', 'Pessoas', 'Finanças'],
 		},
 		saude: {
-			caption: 'do celular ao banco, na ingestão de passos',
+			caption: 'do celular à leitura, hoje com os passos',
 			steps: [
 				{ title: 'Apple Health', text: 'métricas autorizadas, hoje os passos' },
 				{ title: 'Pulse Commit', text: 'automação no celular envia o total do dia' },
 				{ title: 'Webhook', text: 'HTTPS autenticado por token, num Worker da Cloudflare' },
 				{ title: 'Validação', text: 'datas, unidades e fuso; dado ausente é desconhecido, nunca zero' },
 				{ title: 'D1', text: 'gravação idempotente: o total do dia é substituído, não somado' },
-				{ title: 'Leitura e dashboard', text: 'API autenticada e painel semanal', tag: 'planejado' },
+				{ title: 'Leitura', text: 'API autenticada e resumo dos últimos 7 dias' },
+				{ title: 'Aviso', text: 'conferência diária; e-mail se faltar o dado de ontem' },
+				{ title: 'Dashboard', text: 'painel descritivo', tag: 'planejado' },
 			],
-			note: 'Reconciliação automática, arquitetura medalhão lógica e novas métricas também estão planejadas. O que está no diagrama sem a etiqueta já roda.',
+			note: 'Detecção automática de lacunas, arquitetura medalhão lógica e novas métricas também estão planejadas. O que está no diagrama sem a etiqueta já roda.',
 		},
 		vault: {
 			caption: 'das notas ao cofre versionado',

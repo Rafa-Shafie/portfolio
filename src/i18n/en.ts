@@ -60,16 +60,18 @@ export const en: Dictionary = {
 			areas: ['Inventory', 'Production', 'Sales', 'Billing', 'People', 'Finance'],
 		},
 		saude: {
-			caption: 'from the phone to the database, in steps ingestion',
+			caption: 'from the phone to reading, currently with steps',
 			steps: [
 				{ title: 'Apple Health', text: 'authorized metrics, steps for now' },
 				{ title: 'Pulse Commit', text: 'a phone automation sends the day\'s total' },
 				{ title: 'Webhook', text: 'token-authenticated HTTPS, on a Cloudflare Worker' },
 				{ title: 'Validation', text: 'dates, units and time zone; a missing value is unknown, never zero' },
 				{ title: 'D1', text: 'idempotent write: the day\'s total is replaced, not summed' },
-				{ title: 'Reading and dashboard', text: 'authenticated API and a weekly panel', tag: 'planned' },
+				{ title: 'Reading', text: 'authenticated API and a summary of the last 7 days' },
+				{ title: 'Alert', text: 'daily check; an email if yesterday\'s data is missing' },
+				{ title: 'Dashboard', text: 'descriptive panel', tag: 'planned' },
 			],
-			note: 'Automatic reconciliation, a logical medallion architecture and new metrics are also planned. Anything in the diagram without the tag already runs.',
+			note: 'Automatic gap detection, a logical medallion architecture and new metrics are also planned. Anything in the diagram without the tag already runs.',
 		},
 		vault: {
 			caption: 'from notes to a versioned vault',
